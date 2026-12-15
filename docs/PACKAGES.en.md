@@ -1,0 +1,54 @@
+# Packages — Void Linux
+
+Everything below is available in Void's official repositories (`main`/`multilib`), with the exact names from the repo index — including the capitalized ones (`Waybar`, `Thunar`) and the ones renamed vs Arch (`mangowc`, `fish-shell`).
+
+```bash
+sudo xbps-install -Syu
+sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
+    seatd dbus elogind sddm grim slurp wl-clipboard ImageMagick fastfetch \
+    wireplumber pipewire swaylock papirus-icon-theme papirus-folders \
+    xdg-desktop-portal-wlr wf-recorder cliphist micro sudo rofimoji \
+    nerd-fonts Thunar qt6ct firefox-esr libnotify brightnessctl \
+    NetworkManager polkit xdg-user-dirs
+```
+
+## What each package is for
+
+| Package | For |
+|---|---|
+| `mangowc` | Compositor (0.19.15, XWayland enabled) |
+| `Waybar` | 24px status bar |
+| `mako` (+ `libnotify`) | Notification daemon + `notify-send` |
+| `swaybg` | Wallpaper |
+| `foot` | Terminal |
+| `fuzzel` | Launcher (also `rofimoji`'s selector) |
+| `fish-shell`, `bash` | Interactive shell; `bash` runs every script in `bin/` |
+| `seatd` | Wayland seat management without full logind |
+| `elogind` | `loginctl` for the power menu |
+| `dbus`, `polkit` | Portals, Thunar/GVFS, mount prompts |
+| `sddm` | Display manager (MangoWC session) |
+| `grim`, `slurp`, `wl-clipboard` | Screenshots + clipboard (`bin/shot`) |
+| `ImageMagick` | Palette extraction in `bin/set-wallpaper` |
+| `fastfetch` | Terminal system info |
+| `pipewire`, `wireplumber` | Audio (`bin/vol-osd` uses `wpctl`) |
+| `swaylock` | Lockscreen |
+| `papirus-icon-theme`, `papirus-folders` | Icons + folder coloring (`bin/papirus-orange`) |
+| `xdg-desktop-portal-wlr` | Screen sharing / Wayland portals |
+| `wf-recorder` | Screen recording (`bin/rec-toggle`) |
+| `cliphist` | Clipboard history (optional) |
+| `micro` | Notes editor (`SUPER+n` bind) |
+| `sudo` | `bin/sddm-sync`, `bin/setup-qylock`, power-menu fallback |
+| `rofimoji` | Emoji picker (`SUPER+.`) |
+| `nerd-fonts` | JetBrainsMono Nerd Font etc. |
+| `Thunar` | File manager |
+| `qt6ct` | Qt theming |
+| `firefox-esr` | Stock Void browser (LibreWolf isn't packaged — manual tarball if wanted) |
+| `brightnessctl` | Screen brightness |
+| `NetworkManager` | Waybar network widget |
+| `xdg-user-dirs` | XDG folders (Pictures/etc.) |
+
+## Things with no Void equivalent
+
+- **LibreWolf** — not in the official repos. Use `firefox-esr` or a manual tarball from the LibreWolf site.
+- **`doas`** — use `opendoas` if you want a sudo alternative.
+- **`zzz`** — suspend via `loginctl` (elogind) or `zzzy` (`sudo zzzy`); `bin/powermenu` already handles both.

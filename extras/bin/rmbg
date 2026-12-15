@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Hapus background gambar via rembg. Tanpa argumen → ambil dari clipboard,
+# hasil disimpan + dikembalikan ke clipboard.
+set -u
+
+mkdir -p "$HOME/Pictures"
+
+tmp=$(mktemp /tmp/opencode/rembg-XXXXXX.png)
+if [[ -n ${1:-} ]]; then
+    cp "$1" "$tmp"
+else
+    if ! wl-paste -t image/png > "$tmp" 2>/dev/null; then
+        notify-send "rembg" "Clipboard bukan gambar PNG" >/dev/null 2>&1
+        rm -f "$tmp"
+        exit 1
+    fi
+fi
+
+out="$HOME/Pictures/rembg-$(date +'%Y-%m-%d_%H-%M-%S').png"
+if rembg i -m "${REMBG_MODEL:-u2netp}" "$tmp" "$out" >/tmp/opencode/rembg.log 2>&1; then
+    wl-copy -t image/png < "$out" >/dev/null 2>&1 || true
+    notify-send "rembg selesai" "${out##*/}" >/dev/null 2>&1
+else
+    notify-send "rembg gagal" "cek /tmp/opencode/rembg.log" >/dev/null 2>&1
+fi
+rm -f "$tmp"

@@ -1,0 +1,17 @@
+# Swaylock — flat, warna dari palet wallpaper (#05142A)
+color=05142A
+font=JetBrainsMono Nerd Font
+inside-color=05142Aff
+ring-color=648D94ff
+line-color=00000000
+key-hl-color=648D94ff
+separator-color=00000000
+text-color=E7DAACff
+bs-hl-color=648D94ff
+caps-lock-key-hl-color=E7DAACff
+caps-lock-bs-hl-color=E7DAACff
+layout-bg-color=05142A
+layout-border-color=142F4A
+layout-text-color=E7DAAC
+indicator-caps-lock=1
+indicator-idle-visible=1

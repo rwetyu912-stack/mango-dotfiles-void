@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Pasang tema SDDM qylock: material-you-dark.
+set -euo pipefail
+
+SRC="$HOME/.local/share/qylock-material-you-dark"
+THEME_NAME="material-you-dark"
+
+echo "== 1/4 Install dependency yang kurang (Qt5Compat.GraphicalEffects) =="
+sudo pacman -S --needed qt6-5compat
+
+echo "== 2/4 Pasang tema =="
+sudo rm -rf "/usr/share/sddm/themes/$THEME_NAME"
+sudo mkdir -p "/usr/share/sddm/themes/$THEME_NAME"
+sudo cp -r "$SRC"/. "/usr/share/sddm/themes/$THEME_NAME/"
+
+echo "== 3/4 Set tema + matikan virtual keyboard =="
+sudo mkdir -p /etc/sddm.conf.d
+sudo tee /etc/sddm.conf.d/10-theme.conf >/dev/null <<EOF
+[Theme]
+Current=$THEME_NAME
+
+[General]
+InputMethod=
+EOF
+
+echo "== 4/4 Selesai =="
+echo "Preview (tanpa logout):"
+echo "  sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/$THEME_NAME"
+echo "Kalau oke, restart SDDM dari TTY: sudo sv restart sddm"
+echo "Atau langsung: sudo reboot"

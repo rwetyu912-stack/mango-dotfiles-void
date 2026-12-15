@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# apply-fastfetch — terapkan config fastfetch backup ke ~/.config/fastfetch/
+#
+# Usage:
+#   apply-fastfetch               # pakai backup dari repo mango-dotfiles
+#   apply-fastfetch <file.jsonc>  # pakai file backup lain
+#
+# Config aktif selalu di-backup dulu ke config.jsonc.bak-<timestamp>.
+
+set -euo pipefail
+
+REPO="$HOME/mango-dotfiles"
+SRC_REPO="$REPO/config/fastfetch/config.jsonc"
+DEST_DIR="$HOME/.config/fastfetch"
+DEST="$DEST_DIR/config.jsonc"
+
+SRC="${1:-$SRC_REPO}"
+[[ -f "$SRC" ]] || {
+    echo "File backup nggak ditemukan: $SRC" >&2
+    echo "Taruh backup di $SRC_REPO, atau panggil: apply-fastfetch <file.jsonc>" >&2
+    exit 1
+}
+
+mkdir -p "$DEST_DIR"
+
+if [[ -f "$DEST" ]] && cmp -s "$SRC" "$DEST"; then
+    echo "Config sudah sama dengan backup — tidak ada perubahan."
+    exit 0
+fi
+
+# Backup config aktif dulu (biar bisa balik kapan aja)
+if [[ -f "$DEST" ]]; then
+    BAK="$DEST.bak-$(date +%Y%m%d-%H%M%S.%N)"
+    cp "$DEST" "$BAK"
+    echo "Backup config aktif -> $BAK"
+fi
+
+install -Dm644 "$SRC" "$DEST"
+echo "Fastfetch config diterapkan: $DEST"
+echo "Tes cepat: jalankan 'fastfetch'"

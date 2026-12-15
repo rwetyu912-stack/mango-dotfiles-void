@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Set Papirus folder color ke bluegrey di user-local icon theme (tanpa sudo).
+# Nama file tetap papirus-orange demi kompatibilitas install.sh lama.
+set -euo pipefail
+
+command -v papirus-folders >/dev/null 2>&1 || {
+    echo "papirus-folders belum terpasang (sudo xbps-install papirus-folders)" >&2
+    exit 1
+}
+
+for theme in Papirus Papirus-Dark Papirus-Light; do
+    src="/usr/share/icons/$theme"
+    dst="$HOME/.local/share/icons/$theme"
+    [[ -d "$src" ]] || continue
+    [[ -d "$dst" ]] || cp -a "$src" "$dst"
+    papirus-folders -C bluegrey -t "$theme" >/dev/null
+    gtk-update-icon-cache -f -q "$dst" 2>/dev/null || true
+done
+
+gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark 2>/dev/null || true
+echo "Folder Papirus: bluegrey (user-local, tanpa sudo)"

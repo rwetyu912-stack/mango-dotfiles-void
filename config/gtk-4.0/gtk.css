@@ -1,0 +1,30 @@
+/* Palet flat orange — diambil dari wallpaper orange.png */
+@define-color window_bg_color #05142A;
+@define-color window_fg_color #E7DAAC;
+@define-color view_bg_color #142F4A;
+@define-color view_fg_color #E7DAAC;
+@define-color headerbar_bg_color #05142A;
+@define-color headerbar_fg_color #E7DAAC;
+@define-color sidebar_bg_color #142F4A;
+@define-color sidebar_fg_color #E7DAAC;
+@define-color secondary_sidebar_bg_color #05142A;
+@define-color secondary_sidebar_fg_color #E7DAAC;
+@define-color card_bg_color #142F4A;
+@define-color card_fg_color #E7DAAC;
+@define-color popover_bg_color #142F4A;
+@define-color popover_fg_color #E7DAAC;
+@define-color dialog_bg_color #05142A;
+@define-color dialog_fg_color #E7DAAC;
+@define-color overview_bg_color #142F4A;
+@define-color overview_fg_color #E7DAAC;
+
+@define-color accent_color #648D94;
+@define-color accent_fg_color #05142A;
+@define-color accent_bg_color #648D94;
+@define-color destructive_bg_color #E7DAAC;
+@define-color destructive_fg_color #05142A;
+@define-color error_bg_color #E7DAAC;
+@define-color error_fg_color #05142A;
+
+@define-color headerbar_backdrop_color @window_bg_color;
+@define-color sidebar_backdrop_color @sidebar_bg_color;

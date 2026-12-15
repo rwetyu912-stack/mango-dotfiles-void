@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Sync wallpaper + aksen orange ke theme SDDM qylock (butuh sudo).
+set -euo pipefail
+
+SRC="$HOME/.local/share/qylock-material-you-dark"
+SYS="/usr/share/sddm/themes/material-you-dark"
+WALL="$HOME/wallpaper/orange.png"
+ACCENT="#e8810c"
+
+cp "$WALL" "$SRC/bg.png"
+sed -i "s/#e1c46d/$ACCENT/g" "$SRC/Main.qml" "$SRC/theme.conf" 2>/dev/null || true
+
+sudo cp -r "$SRC"/. "$SYS/"
+echo "SDDM theme synced: aksen $ACCENT + wallpaper $(basename "$WALL")"

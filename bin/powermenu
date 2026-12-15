@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Power menu sederhana pakai fuzzel --dmenu.
+set -euo pipefail
+
+choice=$(printf 'Lock\nSuspend\nReboot\nShutdown\n' | fuzzel --dmenu --prompt 'Power: ' 2>/dev/null) || exit 0
+
+case "$choice" in
+    Lock)     swaylock -f ;;
+    # Void/runit: loginctl dari elogind didahulukan, fallback sudo ke binary runit
+    Suspend)  loginctl suspend 2>/dev/null || sudo zzzy ;;
+    Reboot)   loginctl reboot 2>/dev/null || sudo reboot ;;
+    Shutdown) loginctl poweroff 2>/dev/null || sudo poweroff ;;
+esac
