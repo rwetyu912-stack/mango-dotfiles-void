@@ -91,10 +91,10 @@ for name in waybar-cpu waybar-notif waybar-window waybar-focus \
     install_bin "$name"
 done
 
-# --- Wallpaper ---
+# --- Wallpaper (semua file di wallpaper/) ---
 mkdir -p "$HOME/wallpaper"
-cp "$REPO_DIR/wallpaper/orange.png" "$HOME/wallpaper/orange.png"
-log "wallpaper $HOME/wallpaper/orange.png"
+cp "$REPO_DIR"/wallpaper/* "$HOME/wallpaper/"
+log "wallpaper -> $HOME/wallpaper/ ($(ls "$REPO_DIR"/wallpaper | wc -l) file)"
 
 # --- Autostart (Void/runit: tanpa systemd user service) ---
 # waybar, mako, swaybg jalan lewat exec_once di config MangoWC.
