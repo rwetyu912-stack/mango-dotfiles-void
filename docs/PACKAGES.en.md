@@ -2,6 +2,20 @@
 
 Everything below is available in Void's official repositories (`main`/`multilib`), with the exact names from the repo index — including the capitalized ones (`Waybar`, `Thunar`) and the ones renamed vs Arch (`mangowc`, `fish-shell`).
 
+## Recommended setup order
+
+1. `sudo xbps-install -Syu`, then install the packages below.
+2. Enable runit services: `seatd`, `dbus`, `sddm` and join groups `seat,video,audio`, then reboot.
+3. `git clone ... && ./install.sh` — this also installs `mango.desktop` into `/usr/share/wayland-sessions/` and creates the `~/wallpaper/current.png` symlink.
+4. Log in via SDDM and pick the **MangoWC** session.
+5. Verify: `pgrep -a 'waybar|mako|swaybg|pipewire|wireplumber'` and `wpctl status`.
+
+If `sudo -n` was unavailable during install, add the session manually:
+
+```bash
+sudo install -Dm644 config/wayland-sessions/mango.desktop /usr/share/wayland-sessions/mango.desktop
+```
+
 ```bash
 sudo xbps-install -Syu
 sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \

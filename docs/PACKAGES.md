@@ -2,6 +2,20 @@
 
 Semua paket di bawah ini tersedia di repo resmi Void (`main`/`multilib`), nama persis seperti di index repo — termasuk yang kapital (`Waybar`, `Thunar`) dan yang beda nama dari Arch (`mangowc`, `fish-shell`).
 
+## Urutan setup yang disarankan
+
+1. `sudo xbps-install -Syu` lalu pasang paket di bawah.
+2. Aktifkan service runit: `seatd`, `dbus`, `sddm` + masuk group `seat,video,audio`, lalu reboot.
+3. `git clone ... && ./install.sh` — ini juga memasang `mango.desktop` ke `/usr/share/wayland-sessions/` dan membuat symlink `~/wallpaper/current.png`.
+4. Login di SDDM, pilih session **MangoWC**.
+5. Cek: `pgrep -a 'waybar|mako|swaybg|pipewire|wireplumber'` dan `wpctl status`.
+
+Kalau `sudo -n` tidak tersedia waktu install, pasang session manual:
+
+```bash
+sudo install -Dm644 config/wayland-sessions/mango.desktop /usr/share/wayland-sessions/mango.desktop
+```
+
 ```bash
 sudo xbps-install -Syu
 sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \

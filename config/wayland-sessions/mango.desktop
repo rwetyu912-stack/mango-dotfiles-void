@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=MangoWC
+Comment=MangoWC Wayland session (dotfiles Void)
+Exec=mango
+TryExec=mango
+Type=Application
+DesktopNames=mango

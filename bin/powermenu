@@ -1,13 +1,31 @@
 #!/usr/bin/env bash
-# Power menu sederhana pakai fuzzel --dmenu.
+# Power menu sederhana pakai fuzzel --dmenu (Void/runit, tanpa systemd).
 set -euo pipefail
 
 choice=$(printf 'Lock\nSuspend\nReboot\nShutdown\n' | fuzzel --dmenu --prompt 'Power: ' 2>/dev/null) || exit 0
 
+power() {
+    local action="$1"
+    # elogind menyediakan loginctl untuk user biasa. Kalau tidak ada /
+    # gagal (session tidak lokal), turun ke utilitas Void/runit.
+    if command -v loginctl >/dev/null 2>&1 && loginctl "$action" >/dev/null 2>&1; then
+        return 0
+    fi
+    case "$action" in
+        suspend)
+            if command -v zzzy >/dev/null 2>&1; then sudo zzzy
+            elif command -v zzz >/dev/null 2>&1; then sudo zzz
+            elif command -v pm-suspend >/dev/null 2>&1; then sudo pm-suspend
+            else printf 'mem' | sudo tee /sys/power/state >/dev/null; fi
+            ;;
+        reboot)   sudo reboot ;;
+        poweroff) sudo poweroff ;;
+    esac
+}
+
 case "$choice" in
     Lock)     swaylock -f ;;
-    # Void/runit: loginctl dari elogind didahulukan, fallback sudo ke binary runit
-    Suspend)  loginctl suspend 2>/dev/null || sudo zzzy ;;
-    Reboot)   loginctl reboot 2>/dev/null || sudo reboot ;;
-    Shutdown) loginctl poweroff 2>/dev/null || sudo poweroff ;;
+    Suspend)  power suspend ;;
+    Reboot)   power reboot ;;
+    Shutdown) power poweroff ;;
 esac

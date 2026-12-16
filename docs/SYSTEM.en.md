@@ -24,15 +24,22 @@ Manage services with `sv`: `sudo sv restart sddm`, `sudo sv status sddm`, etc. T
 
 ## Session autostart (replaces systemd user services)
 
-In the Arch version, `waybar.service`, `mako.service`, and `swaybg.service` run as systemd user services. On Void all three autostart via `exec_once` in `config/mango/config.conf`:
+In the Arch version, `waybar.service`, `mako.service`, and `swaybg.service` run as systemd user services. On Void they all autostart via `exec_once` in `config/mango/config.conf`:
 
 ```ini
-exec_once=swaybg -i ~/wallpaper/orange.png -m fill
+exec_once=swaybg -i /home/topi/wallpaper/current.png -m fill
 exec_once=waybar
 exec_once=mako
+exec_once=pipewire
+exec_once=wireplumber
+exec_once=xdg-user-dirs-update
 ```
 
-`exec_once` runs only once when MangoWC starts (not on every config reload). `bin/set-wallpaper` updates the swaybg line in that same file so the wallpaper choice survives reboots, then restarts the `swaybg` and `waybar` processes directly (`pkill` + `setsid`) without going through an init system.
+> **Why absolute paths?** MangoWC runs `exec_once` without a shell, so `~` is not expanded. `install.sh` replaces `/home/topi` with `$HOME` via `sed`.
+
+`exec_once` runs only once when MangoWC starts (not on every config reload). `bin/set-wallpaper` only swaps the `~/wallpaper/current.png` symlink (the `exec_once` line stays unchanged), then restarts `swaybg` and `waybar` directly (`pkill` + `setsid`) — so the choice survives reboots without an init system.
+
+The SDDM session comes from `config/wayland-sessions/mango.desktop` — `install.sh` installs it to `/usr/share/wayland-sessions/mango.desktop` (needs sudo). Without it, MangoWC will not appear in the greeter.
 
 ## Power menu
 
@@ -52,11 +59,12 @@ With `elogind` installed and an active local session, `loginctl` works for regul
 
 ## Audio
 
-PipeWire + WirePlumber as user autostart from MangoWC if preferred, or as runit system services:
+PipeWire + WirePlumber start via `exec_once` in the MangoWC config (repo default). Alternative runit system services — **don't use both**:
 
 ```bash
 sudo ln -s /etc/sv/pipewire /var/service/
 sudo ln -s /etc/sv/wireplumber /var/service/
+# then remove the exec_once=pipewire / exec_once=wireplumber lines from config.conf
 ```
 
 `bin/vol-osd` uses `wpctl` (from WirePlumber) — same as the Arch version.

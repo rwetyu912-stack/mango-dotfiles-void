@@ -96,8 +96,30 @@ mkdir -p "$HOME/wallpaper"
 cp "$REPO_DIR"/wallpaper/* "$HOME/wallpaper/"
 log "wallpaper -> $HOME/wallpaper/ ($(ls "$REPO_DIR"/wallpaper | wc -l) file)"
 
+# Symlink stabil: exec_once di config MangoWC selalu nunjuk ke current.png,
+# set-wallpaper tinggal mengganti symlink ini. Tanpa ini swaybg gagal start
+# di instalasi fresh.
+if [[ -f "$HOME/wallpaper/hujan.png" ]]; then
+    ln -sfn hujan.png "$HOME/wallpaper/current.png"
+elif [[ -f "$HOME/wallpaper/orange.png" ]]; then
+    ln -sfn orange.png "$HOME/wallpaper/current.png"
+fi
+log "wallpaper aktif: $HOME/wallpaper/current.png -> $(readlink "$HOME/wallpaper/current.png" 2>/dev/null || echo '?')"
+
+# --- Sesi SDDM (Wayland) ---
+# SDDM hanya membaca /usr/share/wayland-sessions (atau /usr/local/share).
+# Pasang otomatis kalau sudo sudah terverifikasi, kalau tidak kasih perintahnya.
+SESSION_SRC="$REPO_DIR/config/wayland-sessions/mango.desktop"
+if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+    sudo install -Dm644 "$SESSION_SRC" /usr/share/wayland-sessions/mango.desktop
+    log "session SDDM -> /usr/share/wayland-sessions/mango.desktop"
+else
+    warn "Session SDDM belum terpasang. Jalankan sebagai root:"
+    warn "  sudo install -Dm644 config/wayland-sessions/mango.desktop /usr/share/wayland-sessions/mango.desktop"
+fi
+
 # --- Autostart (Void/runit: tanpa systemd user service) ---
-# waybar, mako, swaybg jalan lewat exec_once di config MangoWC.
+# waybar, mako, swaybg, pipewire, wireplumber jalan lewat exec_once di config MangoWC.
 warn "Service sistem (sekali saja, sebagai root):"
 warn "  ln -s /etc/sv/seatd /var/service/ && ln -s /etc/sv/dbus /var/service/ && ln -s /etc/sv/sddm /var/service/"
 warn "  usermod -aG seat,video,audio $USER   (lalu login ulang)"

@@ -1,10 +1,10 @@
 if status is-interactive
     # Abbr essensial — trigger 1 karakter, sesingkat mungkin
-    abbr -a i 'paru -S'             # install (repo + AUR)
-    abbr -a r 'paru -Rns'           # hapus
-    abbr -a u 'paru'                # update sistem + AUR
-    abbr -a s 'paru -Ss'            # cari paket (repo + AUR)
-    abbr -a o 'paru -c'             # bersihkan orphan
+    abbr -a i 'xbps-install -S'     # install paket
+    abbr -a r 'xbps-remove -R'      # hapus + dependensi
+    abbr -a u 'xbps-install -Suy'   # update sistem
+    abbr -a s 'xbps-query -Rs'      # cari paket di repo
+    abbr -a o 'xbps-remove -o'      # bersihkan orphan
     abbr -a f fastfetch
     abbr -a c clear
     abbr -a l 'ls -la'

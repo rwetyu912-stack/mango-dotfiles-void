@@ -54,11 +54,30 @@ git clone https://github.com/rwetyu912-stack/mango-dotfiles-void
 cd mango-dotfiles-void && ./install.sh
 ```
 
-`install.sh` copies all configs + scripts into `$HOME` (old files are backed up to `~/.config-backup-<timestamp>`). Waybar, Mako, and swaybg use **no services** — all three autostart via `exec_once` in `config/mango/config.conf`, so there is nothing to enable manually.
+`install.sh` copies all configs + scripts into `$HOME` (old files are backed up to `~/.config-backup-<timestamp>`). Waybar, Mako, swaybg, PipeWire, WirePlumber, and `xdg-user-dirs-update` use **no services** — they autostart via `exec_once` in `config/mango/config.conf`, so there is nothing to enable manually.
+
+It also:
+
+- creates the `~/wallpaper/current.png` symlink used by `exec_once=swaybg`,
+- installs `mango.desktop` into `/usr/share/wayland-sessions/` when `sudo -n` works. Otherwise run it yourself:
+
+```bash
+sudo install -Dm644 config/wayland-sessions/mango.desktop /usr/share/wayland-sessions/mango.desktop
+```
 
 ### 4. Login
 
-Pick the **MangoWC** session in SDDM. Without a display manager it also works: from a TTY after login, run `mango` (seatd brokers device access).
+Pick the **MangoWC** session in SDDM (it shows up once `mango.desktop` is installed). Without a display manager it also works: from a TTY after login, run `mango` (seatd brokers device access).
+
+### Quick troubleshooting
+
+| Symptom | Check |
+|---|---|
+| MangoWC session missing in SDDM | `ls /usr/share/wayland-sessions/mango.desktop` — install manually as above |
+| Bar/notifications/wallpaper missing | `pgrep -a 'waybar\|mako\|swaybg'`; check `exec_once` lines in `~/.config/mango/config.conf` |
+| Wallpaper reverts after reboot | `readlink ~/wallpaper/current.png` must point to the chosen file; use `set-wallpaper` |
+| No audio | `pgrep -a 'pipewire\|wireplumber'`; `wpctl status` |
+| Keybind scripts do nothing | paths in `config.conf` are absolute after `install.sh`; log out and back in |
 
 ## Repo contents
 
@@ -70,7 +89,7 @@ config/
 ├── foot/ fuzzel/ gtk-3.0/ gtk-4.0/ fish/ swaylock/ fastfetch/
 └── applications/  # NoDisplay entries for terminal launchers
 bin/               # shot, set-wallpaper, powermenu, waybar-*, etc.
-wallpaper/         # orange.png (default; swap + sync theme via set-wallpaper)
+wallpaper/         # current.png (active symlink; swap + sync theme via set-wallpaper)
 docs/              # PACKAGES.md, SYSTEM.md, THEME.md
 ```
 

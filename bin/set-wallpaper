@@ -12,7 +12,7 @@ set -euo pipefail
 
 PAL_DIR="$HOME/.config/mango-theme"
 PAL_FILE="$PAL_DIR/palette.conf"
-WALL="$1"
+WALL="$(realpath "$1" 2>/dev/null || printf '%s' "$1")"
 
 [[ -f "$WALL" ]] || { echo "File nggak ada: $WALL" >&2; exit 1; }
 mkdir -p "$PAL_DIR"
@@ -236,11 +236,12 @@ s = re.sub(r'^urgent_color\s*=.*$', f'urgent_color = 0x{urgent[1:]}ff', s, flags
 open(path, 'w').write(s)
 PY
 
-# swaybg (Void: tanpa systemd user service): persist path wallpaper ke
-# baris exec_once di config MangoWC, lalu restart proses swaybg langsung.
-sed -i "s|^exec_once=swaybg .*|exec_once=swaybg -i $WALL -m fill|" "$MC"
+# swaybg (Void: tanpa systemd user service): exec_once di config MangoWC
+# selalu nunjuk ke current.png. Cukup ganti symlink + restart prosesnya —
+# lebih aman kalau nama file wallpaper mengandung spasi.
+ln -sfn "$WALL" "$HOME/wallpaper/current.png"
 pkill -x swaybg 2>/dev/null || true
-setsid swaybg -i "$WALL" -m fill >/dev/null 2>&1 &
+setsid swaybg -i "$HOME/wallpaper/current.png" -m fill >/dev/null 2>&1 &
 
 # Folder Papirus tetap diwarnai aksen lemon (biar sinkron, tanpa sudo).
 command -v papirus-folders >/dev/null 2>&1 && \

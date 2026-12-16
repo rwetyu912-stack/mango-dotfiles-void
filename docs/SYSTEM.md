@@ -24,15 +24,22 @@ Kelola service dengan `sv`: `sudo sv restart sddm`, `sudo sv status sddm`, dst. 
 
 ## Autostart sesi (pengganti systemd user service)
 
-Di versi Arch, `waybar.service`, `mako.service`, dan `swaybg.service` jalan sebagai systemd user service. Di Void ketiganya autostart lewat `exec_once` di `config/mango/config.conf`:
+Di versi Arch, `waybar.service`, `mako.service`, dan `swaybg.service` jalan sebagai systemd user service. Di Void semuanya autostart lewat `exec_once` di `config/mango/config.conf`:
 
 ```ini
-exec_once=swaybg -i ~/wallpaper/orange.png -m fill
+exec_once=swaybg -i /home/topi/wallpaper/current.png -m fill
 exec_once=waybar
 exec_once=mako
+exec_once=pipewire
+exec_once=wireplumber
+exec_once=xdg-user-dirs-update
 ```
 
-`exec_once` hanya jalan sekali saat MangoWC start (bukan tiap reload config). `bin/set-wallpaper` memperbarui baris swaybg di file yang sama agar pilihan wallpaper bertahan antar-reboot, lalu me-restart proses `swaybg` dan `waybar` langsung (`pkill` + `setsid`), tanpa lewat init system.
+> **Kenapa path mutlak?** MangoWC menjalankan `exec_once` tanpa shell, jadi `~` tidak diekspansi. `install.sh` mengganti `/home/topi` dengan `$HOME` lewat `sed`.
+
+`exec_once` hanya jalan sekali saat MangoWC start (bukan tiap reload config). `bin/set-wallpaper` cukup mengganti symlink `~/wallpaper/current.png` (baris `exec_once` tidak perlu diubah), lalu me-restart proses `swaybg` dan `waybar` langsung (`pkill` + `setsid`), tanpa lewat init system. Pilihan wallpaper dengan demikian bertahan antar-reboot.
+
+Session SDDM dikirim dari `config/wayland-sessions/mango.desktop` — `install.sh` memasangnya ke `/usr/share/wayland-sessions/mango.desktop` (butuh sudo). Tanpa itu session MangoWC tidak muncul di greeter.
 
 ## Power menu
 
@@ -52,11 +59,12 @@ Dengan `elogind` terinstall dan sesi lokal aktif, `loginctl` langsung bekerja un
 
 ## Audio
 
-PipeWire + WirePlumber sebagai service user lewat autostart MangoWC bila perlu, atau service sistem runit:
+PipeWire + WirePlumber menyala lewat `exec_once` di config MangoWC (default repo ini). Alternatif service sistem runit — **jangan dua-duanya**:
 
 ```bash
 sudo ln -s /etc/sv/pipewire /var/service/
 sudo ln -s /etc/sv/wireplumber /var/service/
+# lalu hapus baris exec_once=pipewire / exec_once=wireplumber dari config.conf
 ```
 
 `bin/vol-osd` memakai `wpctl` (dari WirePlumber) — sama seperti versi Arch.

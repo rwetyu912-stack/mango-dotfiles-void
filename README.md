@@ -54,11 +54,30 @@ git clone https://github.com/rwetyu912-stack/mango-dotfiles-void
 cd mango-dotfiles-void && ./install.sh
 ```
 
-`install.sh` menyalin semua config + script ke `$HOME` (versi lama di-backup ke `~/.config-backup-<timestamp>`). Waybar, Mako, dan swaybg **tidak** pakai service — ketiganya autostart lewat `exec_once` di `config/mango/config.conf`, jadi tidak ada yang perlu di-enable manual.
+`install.sh` menyalin semua config + script ke `$HOME` (versi lama di-backup ke `~/.config-backup-<timestamp>`). Waybar, Mako, swaybg, PipeWire, WirePlumber, dan `xdg-user-dirs-update` **tidak** pakai service — semuanya autostart lewat `exec_once` di `config/mango/config.conf`, jadi tidak ada yang perlu di-enable manual.
+
+Skrip juga:
+
+- membuat symlink `~/wallpaper/current.png` (dipakai `exec_once=swaybg`),
+- memasang `mango.desktop` ke `/usr/share/wayland-sessions/` kalau `sudo -n` tersedia. Kalau tidak, jalankan manual:
+
+```bash
+sudo install -Dm644 config/wayland-sessions/mango.desktop /usr/share/wayland-sessions/mango.desktop
+```
 
 ### 4. Login
 
-Pilih session **MangoWC** di SDDM. Tanpa display manager juga bisa: dari TTY setelah login, jalankan `mango` (seatd yang mengurus akses perangkatnya).
+Pilih session **MangoWC** di SDDM (muncul setelah `mango.desktop` terpasang). Tanpa display manager juga bisa: dari TTY setelah login, jalankan `mango` (seatd yang mengurus akses perangkatnya).
+
+### Troubleshooting cepat
+
+| Gejala | Cek |
+|---|---|
+| Session MangoWC tidak muncul di SDDM | `ls /usr/share/wayland-sessions/mango.desktop` — pasang manual seperti di atas |
+| Waybar/notifikasi/wallpaper tidak jalan | `pgrep -a 'waybar\|mako\|swaybg'`; lihat baris `exec_once` di `~/.config/mango/config.conf` |
+| Wallpaper balik ke lama setelah reboot | `readlink ~/wallpaper/current.png` harus nunjuk file yang dipilih; pakai `set-wallpaper` |
+| Tidak ada suara | `pgrep -a 'pipewire\|wireplumber'`; `wpctl status` |
+| Script keybind tidak jalan | path di `config.conf` sudah absolut hasil `install.sh`; logout/login ulang sesi MangoWC |
 
 ## Isi repo
 
@@ -70,7 +89,7 @@ config/
 ├── foot/ fuzzel/ gtk-3.0/ gtk-4.0/ fish/ swaylock/ fastfetch/
 └── applications/  # NoDisplay untuk entri launcher terminal
 bin/               # shot, set-wallpaper, powermenu, waybar-*, dll.
-wallpaper/         # orange.png (default; ganti + sync tema via set-wallpaper)
+wallpaper/         # current.png (symlink aktif; ganti + sync tema via set-wallpaper)
 docs/              # PACKAGES.md, SYSTEM.md, THEME.md
 ```
 

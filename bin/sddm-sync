@@ -4,7 +4,7 @@ set -euo pipefail
 
 SRC="$HOME/.local/share/qylock-material-you-dark"
 SYS="/usr/share/sddm/themes/material-you-dark"
-WALL="$HOME/wallpaper/orange.png"
+WALL="$HOME/wallpaper/current.png"
 ACCENT="#e8810c"
 
 cp "$WALL" "$SRC/bg.png"
