@@ -1,0 +1,45 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "os", "kernel", "packages", "shell", "wmtheme", "uptime", "datetime"
+]
+
+logo = "ryucat-small-grafitti"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 1
+
+[display]
+separator = ": "
+key_width = 1
+
+[colors]
+key = "35"
+
+[colors.modules]
+datetime = "35"
+kernel = "32"
+os = "31"
+packages = "33"
+shell = "35"
+uptime = "36"
+wmtheme = "34"
+
+[keys]
+datetime = " "
+kernel = " "
+os = " "
+packages = "󰏖 "
+shell = " "
+uptime = " "
+wmtheme = "󰉼 "
+
+[disk]
+mount = "/"
+
+[datetime]
+format = "%Y-%-m-%-d"

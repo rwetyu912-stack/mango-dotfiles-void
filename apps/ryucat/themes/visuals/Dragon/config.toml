@@ -1,0 +1,91 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "custom0", "custom1", "break", "custom2", "os", "kernel", "uptime", "packages",
+  "locale", "custom3", "shell", "terminal", "wm", "theme", "icons", "custom4", "cpu", "gpu",
+  "memory", "disk", "vulkan", "battery", "custom5", "break"
+]
+
+[logo]
+source = "ryucat-visuals-dragon"
+height = 16
+
+[logo_padding]
+top = 6
+left = 0
+right = 0
+bottom = 0
+
+[display]
+separator = " ❯ "
+key_width = 1
+
+[colors]
+key = "31"
+output = "37"
+
+[colors.modules]
+battery = "31"
+cpu = "31"
+disk = "31"
+gpu = "31"
+icons = "31"
+kernel = "31"
+locale = "31"
+memory = "31"
+os = "31"
+packages = "31"
+shell = "31"
+terminal = "31"
+theme = "31"
+uptime = "31"
+vulkan = "31"
+wm = "31"
+
+[colors.values]
+custom0 = "31"
+custom1 = "31"
+custom2 = "31"
+custom3 = "31"
+custom4 = "31"
+custom5 = "31"
+
+[keys]
+battery = "  🐾"
+cpu = "  🐾"
+disk = "  🐾"
+gpu = "  🐾"
+icons = "  🗡️"
+kernel = "  🩸"
+locale = "  🩸"
+memory = "  🐾"
+os = "  🩸"
+packages = "  🩸"
+shell = "  🗡️"
+terminal = "  🗡️"
+theme = "  🗡️"
+uptime = "  🩸"
+vulkan = "  🐾"
+wm = "  🗡️"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "           ╭◢◤──🔥 ɪᴍᴘᴇʀɪᴀʟ ᴅʀᴀɢᴏɴ ɴᴏᴅᴇ 🔥──◥◣╮"
+
+[[custom]]
+value = "           ╰◥◣──────────────────────────────◢◤╯"
+
+[[custom]]
+value = "  ╭─────────────────── ANCIENT RUNES ───────────────────╮"
+
+[[custom]]
+value = "  ├────────────────── DRAGON'S ARMOR ───────────────────┤"
+
+[[custom]]
+value = "  ├─────────────────── BEAST CORE ──────────────────────┤"
+
+[[custom]]
+value = "  ╰─────────────────────────────────────────────────────╯"

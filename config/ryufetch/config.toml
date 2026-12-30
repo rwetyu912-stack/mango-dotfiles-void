@@ -1,0 +1,8 @@
+# ryufetch config (dibuat dengan `ryufetch --gen-config`)
+modules = [
+  "title", "separator", "os", "host", "kernel", "uptime", "packages", "shell",
+  "display", "de", "wm", "wmtheme", "theme", "icons", "font", "cursor",
+  "terminal", "terminalfont", "cpu", "gpu", "memory", "swap", "disk",
+  "battery", "poweradapter", "localip", "locale", "break", "colors"
+]
+logo = "auto"

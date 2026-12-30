@@ -1,5 +1,7 @@
 # Sistem — Void Linux (runit)
 
+Repo ini sekarang mendukung **Arch dan Void** sekaligus. `install.sh` mendeteksi distro: di Arch dia memasang unit `systemd --user` (`config/systemd/user/*`) dan meng-enable service/timer; di Void dia menambahkan blok `exec_once` ke `config/mango/config.conf` dan memakai runit. Bagian di bawah ini menjelaskan sisi Void.
+
 Versi Arch-nya (`SYSTEM.md` di `mango-dotfiles`) berbasis systemd. Di porting Void ini penggantinya:
 
 ## Service sistem (runit)

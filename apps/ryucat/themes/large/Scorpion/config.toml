@@ -1,0 +1,37 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "os", "kernel", "packages", "terminal", "wm", "break", "display", "cpu", "gpu",
+  "disk", "memory"
+]
+
+logo = "ryucat-large-scorpion"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+
+[keys]
+cpu = "├ {icon}"
+disk = "├ {icon}"
+display = ""
+gpu = "├ {icon}"
+kernel = "├"
+memory = "╰ {icon}"
+os = ""
+packages = "├󰏖"
+terminal = "├"
+wm = "╰"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "󱩊 : {user}@{host}"

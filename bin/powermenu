@@ -1,30 +1,72 @@
 #!/usr/bin/env bash
-# Power menu sederhana pakai fuzzel --dmenu (Void/runit, tanpa systemd).
+# Power menu pakai ryulaunch --dmenu (ikon + prompt power).
 set -euo pipefail
 
-choice=$(printf 'Lock\nSuspend\nReboot\nShutdown\n' | fuzzel --dmenu --prompt 'Power: ' 2>/dev/null) || exit 0
+dragon_dispatch() {
+    local sock="${XDG_RUNTIME_DIR:-/run/user/$UID}/dragonwm.sock"
+    [[ -S "$sock" ]] || return 1
+    python3 - "$sock" "$1" <<'PY'
+import socket, sys
+sock, action = sys.argv[1], sys.argv[2]
+try:
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(1)
+    s.connect(sock)
+    s.sendall(f"dispatch {action}\n".encode())
+    data = s.recv(256)
+    s.close()
+    sys.exit(0 if b'"ok":true' in data else 1)
+except Exception:
+    sys.exit(1)
+PY
+}
+
+choice=$(printf 'system-lock-screen\tLock\nsystem-log-out\tLogout\nsystem-suspend\tSuspend\nsystem-reboot\tReboot\nsystem-shutdown\tShutdown\n' \
+    | ryulaunch --dmenu --prompt $'\uf011 Power' --placeholder 'Pilih aksi...' 2>/dev/null) || exit 0
 
 power() {
     local action="$1"
-    # elogind menyediakan loginctl untuk user biasa. Kalau tidak ada /
-    # gagal (session tidak lokal), turun ke utilitas Void/runit.
-    if command -v loginctl >/dev/null 2>&1 && loginctl "$action" >/dev/null 2>&1; then
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl "$action"
+    elif command -v loginctl >/dev/null 2>&1 && loginctl "$action" >/dev/null 2>&1; then
         return 0
+    else
+        case "$action" in
+            suspend)
+                if command -v zzzy >/dev/null 2>&1; then sudo zzzy
+                elif command -v zzz >/dev/null 2>&1; then sudo zzz
+                elif command -v pm-suspend >/dev/null 2>&1; then sudo pm-suspend
+                else printf 'mem' | sudo tee /sys/power/state >/dev/null; fi
+                ;;
+            reboot)   sudo reboot ;;
+            poweroff) sudo poweroff ;;
+        esac
     fi
-    case "$action" in
-        suspend)
-            if command -v zzzy >/dev/null 2>&1; then sudo zzzy
-            elif command -v zzz >/dev/null 2>&1; then sudo zzz
-            elif command -v pm-suspend >/dev/null 2>&1; then sudo pm-suspend
-            else printf 'mem' | sudo tee /sys/power/state >/dev/null; fi
-            ;;
-        reboot)   sudo reboot ;;
-        poweroff) sudo poweroff ;;
-    esac
 }
 
 case "$choice" in
     Lock)     swaylock -f ;;
+    Logout)
+        if [[ "${XDG_CURRENT_DESKTOP:-}" == *sway* ]] && command -v swaymsg >/dev/null 2>&1; then
+            swaymsg exit
+        elif [[ "${XDG_CURRENT_DESKTOP:-}" == *[Dd]ragon* ]] && dragon_dispatch quit; then
+            sleep 1
+            if pgrep -u "$UID" -x dragonwm >/dev/null 2>&1; then
+                loginctl terminate-session "$XDG_SESSION_ID"
+            fi
+        elif pgrep -u "$UID" -x mango >/dev/null 2>&1 && command -v mmsg >/dev/null 2>&1; then
+            if ! mmsg dispatch quit >/dev/null 2>&1; then
+                loginctl terminate-session "$XDG_SESSION_ID"
+            else
+                sleep 1
+                if pgrep -u "$UID" -x mango >/dev/null 2>&1; then
+                    loginctl terminate-session "$XDG_SESSION_ID"
+                fi
+            fi
+        else
+            loginctl terminate-session "$XDG_SESSION_ID"
+        fi
+        ;;
     Suspend)  power suspend ;;
     Reboot)   power reboot ;;
     Shutdown) power poweroff ;;

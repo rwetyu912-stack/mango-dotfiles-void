@@ -1,0 +1,74 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 0,
+
+    "modules-left": [
+        "mango/workspaces",
+        "custom/sep5",
+        "custom/host",
+        "mango/window"
+    ],
+
+    "modules-right": [
+        "memory",
+        "custom/sep1",
+        "custom/kernel",
+        "custom/sep2",
+        "clock"
+    ],
+
+    "mango/workspaces": {
+        "format": "{value}",
+        "on-click": "activate",
+        "on-click-right": "toggle"
+    },
+
+    "mango/window": {
+        "format": "<span foreground=\"#F2F2F2\" size=\"8500\">│</span> {app_id}",
+        "tooltip-format": "{title}",
+        "icon": false,
+        "max-length": 30
+    },
+
+    "custom/host": {
+        "exec": "echo \"$(whoami)@$(uname -n) ~\"",
+        "format": "{text}",
+        "interval": 3600,
+        "tooltip": false
+    },
+
+    "custom/kernel": {
+        "exec": "uname -r",
+        "format": " {text}",
+        "tooltip-format": "{text}",
+        "interval": 3600
+    },
+
+    "custom/sep1": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep2": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep5": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "memory": {
+        "format": "󰍛 {used:.2f}/{total:.2f}G",
+        "tooltip-format": "RAM {used:.2f}/{total:.2f}G ({percentage}%)  swap {swapUsed:.1f}/{swapTotal:.1f}G",
+        "interval": 2
+    },
+
+    "clock": {
+        "format": "{:%d %b %Y %H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y · %H:%M}"
+    }
+}

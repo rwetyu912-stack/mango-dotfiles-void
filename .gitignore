@@ -1,0 +1,5 @@
+apps/*/target/
+apps/*/.zig-cache/
+apps/*/zig-out/
+apps/*/.git/
+*.tmp

@@ -1,0 +1,113 @@
+/* Waybar MangoWM — plain monochrome (senada wallpaper plain.png) */
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #171717;
+    color: #C4C4C4;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#workspaces {
+    margin: 0;
+    padding: 0;
+}
+
+#workspaces button {
+    font-weight: 500;
+    padding: 0 3px;
+    min-width: 16px;
+    margin: 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    color: #C0C0C0;
+    box-shadow: none;
+}
+
+#workspaces button.empty {
+    color: #8E8E8E;
+}
+
+#workspaces button.active {
+    background-color: transparent;
+    color: #F2F2F2;
+    border-bottom: 2px solid #F2F2F2;
+    font-weight: 900;
+}
+
+#workspaces button.urgent {
+    color: #D0D0D0;
+    border-bottom: 2px solid #D0D0D0;
+}
+
+#workspaces button:hover {
+    background-color: #262626;
+    color: #F2F2F2;
+}
+
+#window {
+    padding: 0 6px;
+    margin: 0;
+    color: #F2F2F2;
+    background-color: transparent;
+}
+
+#custom-host {
+    padding: 0 8px;
+    color: #C4C4C4;
+    background-color: transparent;
+}
+
+#custom-sep1,
+#custom-sep2,
+#custom-sep5 {
+    padding: 0 5px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 400;
+    color: #F2F2F2;
+    background-color: transparent;
+}
+
+#memory,
+#custom-kernel,
+#clock {
+    padding: 0 10px;
+    margin: 0;
+    background-color: transparent;
+}
+
+#memory {
+    color: #B0B0B0;
+    border-bottom: 2px solid #B0B0B0;
+}
+
+#custom-kernel {
+    color: #BDBDBD;
+    border-bottom: 2px solid #BDBDBD;
+}
+
+#clock {
+    color: #E0E0E0;
+    border-bottom: 2px solid #E0E0E0;
+}
+
+tooltip {
+    background-color: #1F1F1F;
+    color: #F2F2F2;
+    border: 1px solid #F2F2F2;
+    border-radius: 0;
+    padding: 6px 10px;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+}

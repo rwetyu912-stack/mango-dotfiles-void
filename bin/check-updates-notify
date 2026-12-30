@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Cek update paket lalu notifikasi lewat mako (tanpa auto-install)
+set -uo pipefail
+export PATH="$HOME/.local/bin:/usr/bin:$PATH"
+
+if command -v xbps-install >/dev/null 2>&1 && ! command -v pacman >/dev/null 2>&1; then
+    count=$(xbps-install -un 2>/dev/null | grep -c . || true)
+    if (( count > 0 )); then
+        notify-send -u normal -i system-software-update 'Update Void tersedia' \
+            "$count paket siap di-update. Jalankan: sudo xbps-install -Suy" 2>/dev/null || true
+    fi
+    exit 0
+fi
+
+repo=$(checkupdates 2>/dev/null | grep -c . || true)
+aur=$(paru -Qu 2>/dev/null | grep -c . || true)
+total=$((repo + aur))
+
+if (( total > 0 )); then
+    notify-send -u normal -i system-software-update 'Update Arch tersedia' \
+        "$repo paket repo, $aur paket AUR siap di-update. Jalankan: paru -Syu" 2>/dev/null || true
+fi

@@ -1,0 +1,38 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "os", "kernel", "packages", "shell", "terminal", "de", "custom0", "wm", "wmtheme", "uptime",
+  "terminalfont"
+]
+
+logo = "ryucat-large-jurassic"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+
+[keys]
+de = " "
+kernel = " "
+os = " "
+packages = " "
+shell = " "
+terminal = " "
+terminalfont = " "
+uptime = " "
+wm = " "
+wmtheme = "󰉼 "
+
+[disk]
+mount = "/"
+
+[[custom]]
+key = "󰍛 "
+command = "for f in /sys/class/drm/card*/device/uevent; do [ -r \"$f\" ] || continue; d=$(sed -n \"s/^DRIVER=//p\" \"$f\" | head -n 1); [ -n \"$d\" ] && { printf \"%s\\n\" \"$d\"; break; }; done"

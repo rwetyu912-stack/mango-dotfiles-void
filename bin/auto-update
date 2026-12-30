@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Auto update system (Arch: paru/pacman; Void: xbps) + notif hasil
+set -euo pipefail
+export PATH="$HOME/.local/bin:/usr/bin:$PATH"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+if command -v xbps-install >/dev/null 2>&1 && ! command -v pacman >/dev/null 2>&1; then
+    cmd=(sudo xbps-install -Suy)
+    label="Void (xbps)"
+elif command -v paru >/dev/null 2>&1; then
+    cmd=(paru -Syu --noconfirm)
+    label="Arch (paru)"
+else
+    cmd=(sudo pacman -Syu --noconfirm)
+    label="Arch (pacman)"
+fi
+
+if "${cmd[@]}" >"$tmp" 2>&1; then
+    notify-send -u normal -i system-software-update "Update selesai" "Sistem ($label) diperbarui tanpa error" 2>/dev/null || true
+else
+    notify-send -u critical -i system-software-update "Update GAGAL" "$(tail -5 "$tmp")" 2>/dev/null || true
+fi

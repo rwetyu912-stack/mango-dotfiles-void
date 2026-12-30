@@ -1,0 +1,95 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "custom1", "custom2", "custom3", "custom4", "custom5", "custom6", "os", "os",
+  "kernel", "packages", "shell", "break", "wm", "lm", "wmtheme", "icons", "terminal", "break",
+  "host", "cpu", "gpu", "disk", "memory", "display", "uptime"
+]
+
+[logo]
+source = "ryucat-visuals-rei-ayanami"
+width = 25
+height = 12
+
+[logo_padding]
+top = 4
+left = 0
+right = 2
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 1
+
+[colors]
+key = "#e1b7cc"
+
+[colors.modules]
+cpu = "#e1b7cc"
+disk = "#e1b7cc"
+display = "#e1b7cc"
+gpu = "#e1b7cc"
+host = "#e1b7cc"
+icons = "#bc2b3d"
+kernel = "#7b8fcc"
+lm = "#bc2b3d"
+memory = "#e1b7cc"
+os = "#7b8fcc"
+packages = "#7b8fcc"
+shell = "#7b8fcc"
+terminal = "#bc2b3d"
+uptime = "#e1b7cc"
+wm = "#bc2b3d"
+wmtheme = "#bc2b3d"
+
+[colors.values]
+custom0 = "38;2;123;143;204"
+custom1 = "38;2;123;143;204"
+custom2 = "38;2;123;143;204"
+custom3 = "38;2;123;143;204"
+custom4 = "38;2;123;143;204"
+custom5 = "38;2;123;143;204"
+custom6 = "38;2;123;143;204"
+
+[keys]
+cpu = "├󰻠"
+disk = "├"
+display = "├󰍹"
+gpu = "├󰍛"
+host = "󰌢"
+icons = "├󰀻"
+kernel = "├"
+lm = "├󰧨"
+memory = "├󰑭"
+os = ""
+packages = "├󰏖"
+shell = "└"
+terminal = "└󰸉"
+uptime = "└󰅐"
+wm = ""
+wmtheme = "├󰉼"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "             ┌──────────────────────────────────────┐"
+
+[[custom]]
+value = "                         @@@@  @@@@@ @@@  "
+
+[[custom]]
+value = "                         @   @ @      @  "
+
+[[custom]]
+value = "                         @@@@  @@@@   @  "
+
+[[custom]]
+value = "                         @  @  @      @  "
+
+[[custom]]
+value = "                         @   @ @@@@@ @@@ "
+
+[[custom]]
+value = "             └──────────────────────────────────────┘"

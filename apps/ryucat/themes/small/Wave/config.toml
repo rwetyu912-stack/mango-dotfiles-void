@@ -1,0 +1,61 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "custom0", "custom1", "os", "kernel", "cpu", "gpu", "memory", "shell", "wm",
+  "uptime", "custom2", "break"
+]
+
+logo = "ryucat-small-wave"
+
+[logo_padding]
+top = 2
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " 🌊 "
+key_width = 1
+
+[colors]
+key = "36"
+output = "37"
+logo = "34"
+
+[colors.modules]
+cpu = "36"
+gpu = "36"
+kernel = "36"
+memory = "36"
+os = "36"
+shell = "36"
+uptime = "36"
+wm = "36"
+
+[colors.values]
+custom0 = "34"
+custom1 = "34"
+custom2 = "34"
+
+[keys]
+cpu = " 🔱 "
+gpu = " 🪸 "
+kernel = " 🫧 "
+memory = " 🚰 "
+os = " ⚓ "
+shell = " 🐚 "
+uptime = " ⏳ "
+wm = " 🧊 "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "    {user}@{host} "
+
+[[custom]]
+value = "  ≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋"
+
+[[custom]]
+value = "  ≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋≋"

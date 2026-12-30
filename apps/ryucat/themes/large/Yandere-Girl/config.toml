@@ -1,0 +1,67 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "custom1", "os", "kernel", "uptime", "packages", "custom2", "custom3", "de", "wm",
+  "wmtheme", "shell", "custom4", "custom5", "cpu", "gpu", "custom6", "memory", "disk",
+  "custom7", "colors", "custom8"
+]
+
+logo = "ryucat-large-yandere-girl"
+
+[logo_padding]
+top = 1
+left = 0
+right = 2
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 1
+colors_symbol = "circle"
+
+[keys]
+colors = "│"
+cpu = "│ 󰻠"
+de = "│ 󰧨"
+disk = "│ 󰋊"
+gpu = "│ 󰢮"
+kernel = "│ 󰒋"
+memory = "│ 󰍛"
+os = "│ 󰍹"
+packages = "│ 󰏓"
+shell = "│ 󰞷"
+uptime = "│ 󰅐"
+wm = "│ 󱂬"
+wmtheme = "│ 󰉼"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "╭────── User : {user}@{host}"
+
+[[custom]]
+value = "│ System Information"
+
+[[custom]]
+value = "│"
+
+[[custom]]
+value = "│ Desktop Environment"
+
+[[custom]]
+value = "│"
+
+[[custom]]
+value = "│ Hardware Information"
+
+[[custom]]
+key = "│ 󰍹"
+command = "for f in /sys/class/drm/card*/device/uevent; do [ -r \"$f\" ] || continue; d=$(sed -n \"s/^DRIVER=//p\" \"$f\" | head -n 1); [ -n \"$d\" ] && { printf \"%s\\n\" \"$d\"; break; }; done"
+
+[[custom]]
+value = "│"
+
+[[custom]]
+value = "╰───────────────────────────────╯"

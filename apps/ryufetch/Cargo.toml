@@ -1,0 +1,18 @@
+[package]
+name = "ryufetch"
+version = "1.0.0"
+edition = "2021"
+description = "Fast system info fetch tool written in Rust"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+toml = "0.8"
+unicode-width = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

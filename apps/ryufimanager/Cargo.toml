@@ -1,0 +1,13 @@
+[package]
+name = "ryufimanager"
+version = "0.1.0"
+edition = "2021"
+description = "File manager GUI untuk Linux ditulis pakai Rust + GTK4"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

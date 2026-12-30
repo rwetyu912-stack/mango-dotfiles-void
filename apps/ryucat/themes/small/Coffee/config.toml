@@ -1,0 +1,38 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "break", "os", "kernel", "packages", "shell", "wm", "break", "break"
+]
+
+logo = "ryucat-small-coffee"
+
+[logo_padding]
+top = 2
+left = 0
+right = 6
+bottom = 0
+
+[display]
+separator = " "
+key_width = 1
+
+[colors]
+key = "33"
+
+[colors.modules]
+kernel = "33"
+os = "33"
+packages = "33"
+shell = "33"
+wm = "33"
+
+[keys]
+kernel = "{icon}"
+os = "{icon}"
+packages = "{icon}"
+shell = "{icon}"
+wm = "{icon}"
+
+[disk]
+mount = "/"

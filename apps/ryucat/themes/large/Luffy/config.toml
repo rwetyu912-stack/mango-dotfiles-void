@@ -1,0 +1,102 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "custom0", "custom1", "custom2", "break", "custom3", "os", "kernel", "uptime",
+  "packages", "break", "custom4", "shell", "terminal", "terminalfont", "break", "custom5",
+  "de", "wm", "wmtheme", "icons", "cursor", "break", "custom6", "cpu", "gpu", "memory", "disk",
+  "battery", "break", "custom7", "colors", "break"
+]
+
+logo = "ryucat-large-luffy"
+
+[logo_padding]
+top = 0
+left = 1
+right = 8
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+colors_symbol = "circle"
+colors_padding_left = 4
+
+[colors]
+key = "cyan"
+logo = "white"
+
+[colors.modules]
+battery = "38;5;84"
+cpu = "38;5;84"
+cursor = "cyan"
+de = "cyan"
+disk = "38;5;84"
+gpu = "38;5;84"
+icons = "cyan"
+kernel = "cyan"
+memory = "38;5;84"
+os = "cyan"
+packages = "cyan"
+shell = "38;5;84"
+terminal = "38;5;84"
+terminalfont = "38;5;84"
+uptime = "cyan"
+wm = "cyan"
+wmtheme = "cyan"
+
+[colors.values]
+custom0 = "cyan"
+custom1 = "cyan"
+custom2 = "cyan"
+custom3 = "38;5;216"
+custom4 = "38;5;216"
+custom5 = "38;5;216"
+custom6 = "38;5;216"
+custom7 = "38;5;216"
+
+[keys]
+battery = "  󰁹"
+cpu = "  󰻠 "
+cursor = "  󰇀 "
+de = "  󰧨 "
+disk = "  󰋊 "
+gpu = "  󰍛 "
+icons = "  󰀻 "
+kernel = "  󰌢 "
+memory = "  󰍜 "
+os = "  󰣇 "
+packages = "  󰏖 "
+shell = "   "
+terminal = "   "
+terminalfont = "   "
+uptime = "  󰅐 "
+wm = "   "
+wmtheme = "  󰔎 "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "  ╭──────────────────────────────────────╮"
+
+[[custom]]
+value = "  │        {user}@{host}            │"
+
+[[custom]]
+value = "  ╰──────────────────────────────────────╯"
+
+[[custom]]
+value = "░ SYSTEM ──────────────────────────────"
+
+[[custom]]
+value = "░ SHELL & TERM ─────────────────────────"
+
+[[custom]]
+value = "░ DESKTOP ──────────────────────────────"
+
+[[custom]]
+value = "░ HARDWARE ─────────────────────────────"
+
+[[custom]]
+value = "  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄"

@@ -1,28 +1,24 @@
-/* Waybar flat — warna sinkron dari wallpaper orange.png */
+/* Waybar — plain monochrome (match plain.png, aksen off-white) */
 * {
     font-family: "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     border: none;
     border-radius: 0;
     min-height: 0;
 }
 
 window#waybar {
-    background-color: rgba(5, 20, 42, 1);
-    color: #E7DAAC;
+    background-color: #171717;
+    color: #C4C4C4;
     border: none;
     border-radius: 0;
     box-shadow: none;
 }
 
-#workspaces {
-    margin: 0;
-    padding: 0;
-}
-
+/* Sway workspaces */
 #workspaces button {
-    font-weight: 700;
+    font-weight: 500;
     padding: 0 3px;
     min-width: 16px;
     margin: 0;
@@ -30,117 +26,88 @@ window#waybar {
     border-bottom: 2px solid transparent;
     border-radius: 0;
     background-color: transparent;
-    color: #4F7A85;
-    /* Fade halus 120ms — feel-nya QuickShell, tanpa Qt/GPU cost. */
-    transition: color 120ms ease, background-color 120ms ease,
-                border-bottom-color 120ms ease;
+    color: #8E8E8E;
+    box-shadow: none;
 }
 
-#workspaces button:hover {
-    background-color: #1D3244;
-    color: #E7DAAC;
+#workspaces button.occupied {
+    color: #C0C0C0;
 }
 
-/* Workspace aktif: cukup angka berwarna + garis, tanpa kotak */
+#workspaces button.focused,
 #workspaces button.active {
     background-color: transparent;
-    color: #4F7A85;
-    border-bottom: 2px solid #4F7A85;
+    color: #F2F2F2;
+    border-bottom: 2px solid #F2F2F2;
     font-weight: 900;
 }
 
 #workspaces button.urgent {
-    background-color: #E7DAAC;
-    color: #1D3244;
+    color: #D0D0D0;
+    border-bottom: 2px solid #D0D0D0;
 }
 
-#workspaces button.empty {
-    color: #A2AC97;
+#workspaces button:hover {
+    background-color: #262626;
+    color: #F2F2F2;
 }
 
 #window {
     padding: 0 6px;
     margin: 0;
-    color: #E7DAAC;
+    color: #F2F2F2;
     background-color: transparent;
 }
 
-/* network & notif sengaja tanpa garis bawah */
-#network {
-    padding: 0 12px;
-    margin: 0;
-    color: #4F7A85;
-    background-color: transparent;
+#window.empty {
+    color: #8A8A8A;
 }
 
-#network.disconnected {
-    color: #E7DAAC;
-}
-
-#custom-notif {
-    padding: 0 12px;
-    margin: 0;
-    color: #A2AC97;
+#custom-host {
+    padding: 0 8px;
+    color: #C4C4C4;
     background-color: transparent;
 }
 
 #custom-sep1,
 #custom-sep2,
-#custom-sep3,
-#custom-sep4,
 #custom-sep5,
-#custom-sep6,
-#custom-sep8 {
+#custom-sep6 {
     padding: 0 5px;
     margin: 0;
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 400;
-    color: #E7DAAC;
+    color: #F2F2F2;
     background-color: transparent;
 }
 
-/* Garis bawah + ikon/teks: 4 warna dari orange.png */
-#custom-kernel,
-#custom-cpu,
 #memory,
+#custom-kernel,
 #clock {
     padding: 0 10px;
     margin: 0;
-    border-bottom: 2px solid transparent;
     background-color: transparent;
-}
-
-#custom-kernel {
-    color: #4F7A85;
-    border-bottom-color: #4F7A85;
-}
-
-#custom-cpu {
-    color: #4F7A85;
-    border-bottom-color: #4F7A85;
 }
 
 #memory {
-    color: #A2AC97;
-    border-bottom-color: #A2AC97;
+    color: #B0B0B0;
+    border-bottom: 2px solid #B0B0B0;
+}
+
+#custom-kernel {
+    color: #BDBDBD;
+    border-bottom: 2px solid #BDBDBD;
 }
 
 #clock {
-    color: #E7DAAC;
-    border-bottom-color: #E7DAAC;
+    color: #E0E0E0;
+    border-bottom: 2px solid #E0E0E0;
 }
 
-#custom-host {
-    padding: 0 8px;
-    color: #4F7A85;
-    background-color: transparent;
-}
-
-/* Tooltip rapi ala panel QuickShell — tetap flat & opaque. */
 tooltip {
-    background-color: #1D3244;
-    color: #E7DAAC;
-    border: 1px solid #E7DAAC;
+    background-color: #1F1F1F;
+    color: #F2F2F2;
+    border: 1px solid #F2F2F2;
     border-radius: 0;
     padding: 6px 10px;
     font-family: "JetBrainsMono Nerd Font", sans-serif;

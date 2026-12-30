@@ -1,0 +1,76 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "custom1", "os", "kernel", "custom2", "uptime", "packages", "break", "cpu", "gpu",
+  "memory", "disk", "break", "wm", "shell", "terminal", "media", "break", "custom3", "custom4"
+]
+
+[logo]
+source = "ryucat-visuals-phoenix"
+height = 16
+
+[logo_padding]
+top = 1
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " ➜  "
+key_width = 1
+
+[colors]
+key = "38;5;147"
+
+[colors.modules]
+cpu = "38;5;147"
+custom2 = "38;5;111"
+disk = "38;5;147"
+gpu = "38;5;147"
+kernel = "38;5;111"
+media = "38;5;115"
+memory = "38;5;147"
+os = "38;5;111"
+packages = "38;5;111"
+shell = "38;5;115"
+terminal = "38;5;115"
+uptime = "38;5;111"
+wm = "38;5;115"
+
+[colors.values]
+custom0 = "38;5;111"
+custom4 = "90"
+
+[keys]
+cpu = " 󰍛"
+disk = " 󰋊"
+gpu = " 󰍹"
+kernel = " 󰌢"
+media = " 󰝚"
+memory = " 󰑭"
+os = " 󰣇"
+packages = " 󰏖"
+shell = " 󰆍"
+terminal = " "
+uptime = " 󰔛"
+wm = " 󱂬"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "        󰌽   {user} • Fastfetch  󰌽"
+
+[[custom]]
+value = " 󰝤───────────────────────────────────────󰝤"
+
+[[custom]]
+key = " 󰃭"
+command = "birth_install=$(stat -c %W / | tr -d '0' == '' && stat -c %Y / || stat -c %W /); now=$(date +%s); echo $(((now-birth_install)/86400)) days"
+
+[[custom]]
+value = " 󰝤───────────────────────────────────────󰝤"
+
+[[custom]]
+value = "         󰮯  󰊠  󰊠  󰊠  󰊠  󰊠  󰊠  󰊠 "

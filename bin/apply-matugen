@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Apply matugen colors from current wallpaper to all templates
+set -euo pipefail
+
+WALL="${1:-$HOME/wallpaper/current.png}"
+
+# Generate colors.json from wallpaper
+matugen image "$WALL" --json hex > /tmp/matugen-colors.json
+
+# Helper function to extract dark variant
+JQ_EXTRACT='
+def dark($k): .colors[$k].dark;
+{
+  background:  dark("background"),
+  foreground:  dark("on_background"),
+  primary:     dark("primary"),
+  error:       dark("error"),
+  surface:     dark("surface"),
+  surface_dim: dark("surface_dim"),
+  secondary:   dark("secondary"),
+  tertiary:    dark("tertiary"),
+  primary_container: dark("primary_container"),
+  secondary_container: dark("secondary_container"),
+  tertiary_container: dark("tertiary_container"),
+  on_surface:  dark("on_surface"),
+  outline:     dark("outline"),
+  color0:      dark("surface_dim"),
+  color1:      dark("primary"),
+  color2:      dark("secondary"),
+  color3:      dark("tertiary"),
+  color4:      dark("primary_container"),
+  color5:      dark("secondary_container"),
+  color6:      dark("tertiary_container"),
+  color7:      dark("on_surface"),
+  color8:      dark("outline"),
+  color9:      dark("primary"),
+  color10:     dark("secondary"),
+  color11:     dark("tertiary"),
+  color12:     dark("primary_container"),
+  color13:     dark("secondary_container"),
+  color14:     dark("tertiary_container"),
+  color15:     dark("on_surface")
+}'
+
+# Extract all colors
+jq -r "$JQ_EXTRACT | to_entries[] | \"\\(.key)=\\(.value)\"" /tmp/matugen-colors.json > /tmp/matugen-colors.env
+source /tmp/matugen-colors.env
+
+# Ensure destinations exist
+mkdir -p ~/.config/waybar ~/.config/mako ~/.config/mango ~/.config/foot ~/.config/fish
+
+# Waybar
+cat > ~/.config/waybar/colors.css <<WAYBAR
+@define-color bg      $background;
+@define-color fg      $foreground;
+@define-color accent  $primary;
+@define-color error   $error;
+@define-color surface $surface;
+WAYBAR
+
+# Mako
+cat > ~/.config/mako/config <<MAKO
+background=$background
+text=$foreground
+border=$primary
+MAKO
+
+# MangoWC
+cat > ~/.config/mango/colors.conf <<MANGO
+border_color=$primary
+focus_color=$primary
+urgent_color=$error
+MANGO
+
+# Foot
+cat > ~/.config/foot/colors.ini <<FOOT
+[colors]
+background=$background
+foreground=$foreground
+regular0=$color0
+regular1=$color1
+regular2=$color2
+regular3=$color3
+regular4=$color4
+regular5=$color5
+regular6=$color6
+regular7=$color7
+bright0=$color8
+bright1=$color9
+bright2=$color10
+bright3=$color11
+bright4=$color12
+bright5=$color13
+bright6=$color14
+bright7=$color15
+FOOT
+
+# Fish
+cat > ~/.config/fish/colors.fish <<FISH
+set fish_color_normal $foreground
+set fish_color_command $color4
+set fish_color_keyword $color2
+set fish_color_quote $color3
+set fish_color_redirection $color4
+set fish_color_end $color2
+set fish_color_error $color1
+set fish_color_param $foreground
+set fish_color_comment $color8
+set fish_color_match $foreground
+set fish_color_selection --background=$color4
+set fish_color_search_match --background=$color4 --foreground=$background
+set fish_color_history_current --bold
+set fish_color_cwd $color4
+set fish_color_cwd_root $foreground
+set fish_color_valid_path --underline
+set fish_color_operator $color2
+set fish_color_escape $foreground
+set fish_color_option $foreground
+set fish_color_autosuggestion $color8
+set fish_color_cancel --reverse
+set fish_color_status $foreground
+FISH
+
+# Restart services
+systemctl --user restart swaybg waybar mako 2>/dev/null || true
+notify-send -u low -i preferences-desktop-wallpaper "Matugen applied" "Colors synced from $(basename "$WALL")" 2>/dev/null || true

@@ -1,0 +1,11 @@
+[Unit]
+Description=Wallpaper (swaybg)
+PartOf=mango-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swaybg -i /home/topi/wallpaper/current.png -m fill
+Restart=on-failure
+
+[Install]
+WantedBy=mango-session.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Putar wallpaper desktop harian
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/rotate-wallpaper

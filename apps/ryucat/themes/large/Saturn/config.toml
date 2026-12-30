@@ -1,0 +1,39 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "os", "kernel", "packages", "shell", "terminal", "wm", "cursor", "terminalfont", "uptime",
+  "datetime", "memory", "monitor"
+]
+
+logo = "ryucat-large-saturn"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " "
+key_width = 1
+
+[keys]
+cursor = " "
+datetime = " "
+kernel = " "
+memory = "󰍛 "
+monitor = " "
+os = " "
+packages = " "
+shell = " "
+terminal = " "
+terminalfont = " "
+uptime = " "
+wm = " "
+
+[disk]
+mount = "/"
+
+[datetime]
+format = "%Y-%-m-%-d"

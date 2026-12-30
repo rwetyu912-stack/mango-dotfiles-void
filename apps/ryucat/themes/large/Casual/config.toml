@@ -1,0 +1,99 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "break", "custom1", "host", "cpu", "gpu", "memory", "swap", "disk", "disk",
+  "break", "custom2", "os", "kernel", "de", "wm", "wmtheme", "theme", "icons", "font",
+  "terminal", "terminalfont", "shell", "break", "custom3", "uptime", "loadavg", "processes",
+  "battery", "localip", "publicip", "break", "colors"
+]
+
+logo = "Tux"
+
+[logo_padding]
+top = 5
+left = 1
+right = 3
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 15
+colors_symbol = "circle"
+colors_padding_left = 3
+colors_padding_right = 1
+
+[colors]
+key = "bright_white"
+logo = "bright_magenta"
+
+[colors.modules]
+battery = "bright_green"
+cpu = "bright_yellow"
+de = "bright_magenta"
+disk = "bright_cyan"
+font = "38;5;213"
+gpu = "bright_green"
+host = "bright_magenta"
+icons = "bright_magenta"
+kernel = "bright_red"
+loadavg = "38;5;220"
+localip = "bright_blue"
+memory = "bright_blue"
+os = "bright_yellow"
+processes = "bright_green"
+publicip = "bright_cyan"
+shell = "bright_yellow"
+swap = "bright_magenta"
+terminal = "bright_blue"
+terminalfont = "38;5;51"
+theme = "bright_cyan"
+uptime = "bright_yellow"
+wm = "bright_green"
+wmtheme = "38;5;207"
+
+[colors.values]
+custom0 = "bright_red"
+custom1 = "38;5;213"
+custom2 = "38;5;219"
+custom3 = "38;5;226"
+
+[keys]
+battery = " "
+cpu = " "
+de = " "
+disk = " "
+font = " "
+gpu = " "
+host = " "
+icons = " "
+kernel = " "
+loadavg = " 󰝲"
+localip = " "
+memory = " "
+os = " "
+processes = " "
+publicip = " "
+shell = " "
+swap = " 󰾴"
+terminal = " "
+terminalfont = " "
+theme = " "
+uptime = " "
+wm = " "
+wmtheme = " "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "{user}@{host}   Arch Linux"
+
+[[custom]]
+value = " Hardware"
+
+[[custom]]
+value = " Software"
+
+[[custom]]
+value = " Extras"

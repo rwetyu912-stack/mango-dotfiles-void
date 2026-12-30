@@ -4,9 +4,17 @@ Semua paket di bawah ini tersedia di repo resmi Void (`main`/`multilib`), nama p
 
 ## Urutan setup yang disarankan
 
+Cara paling gampang: jalankan installer satu perintah — dia yang pasang paket, service runit, dotfiles, dan build app Rust:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rwetyu912-stack/mango-dotfiles-void/main/install.sh | bash
+```
+
+Atau manual:
+
 1. `sudo xbps-install -Syu` lalu pasang paket di bawah.
 2. Aktifkan service runit: `seatd`, `dbus`, `sddm` + masuk group `seat,video,audio`, lalu reboot.
-3. `git clone ... && ./install.sh` — ini juga memasang `mango.desktop` ke `/usr/share/wayland-sessions/` dan membuat symlink `~/wallpaper/current.png`.
+3. `git clone ... && ./install.sh` — ini juga memasang `mango.desktop` ke `/usr/share/wayland-sessions/`, membuat symlink `~/wallpaper/current.png`, dan build app Rust di `apps/` (`cargo build --release --locked`).
 4. Login di SDDM, pilih session **MangoWC**.
 5. Cek: `pgrep -a 'waybar|mako|swaybg|pipewire|wireplumber'` dan `wpctl status`.
 
@@ -25,6 +33,16 @@ sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
     nerd-fonts Thunar qt6ct firefox-esr libnotify brightnessctl \
     NetworkManager polkit xdg-user-dirs
 ```
+
+## Dependency build app Rust (Void)
+
+```bash
+sudo xbps-install -Sy base-devel rust cargo pkg-config gcc \
+    gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols \
+    vulkan-loader mesa
+```
+
+Installernya otomatis menambahkan paket ini kalau belum ada. Di Arch padanannya: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`.
 
 ## Peran tiap paket
 

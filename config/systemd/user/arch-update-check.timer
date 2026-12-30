@@ -1,0 +1,10 @@
+[Unit]
+Description=Cek update paket tiap minggu
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

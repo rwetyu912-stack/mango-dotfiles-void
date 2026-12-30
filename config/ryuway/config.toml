@@ -1,0 +1,73 @@
+# Konfigurasi RyuWay (format TOML)
+# File ini dibaca otomatis saat ryuway dijalankan.
+# Setelah edit, tekan Ctrl+Shift+R di dalam ryuway buat reload tanpa restart.
+# Hapus tanda # di depan baris buat mengaktifkan opsi.
+
+# Font terminal (family + weight fontconfig)
+font = "JetBrainsMono Nerd Font Mono:weight=medium"
+# Ukuran font dalam pixel (6-72)
+font_size = 20
+# Font cadangan untuk karakter yang tidak ada di font utama
+# fallback_fonts = ["monospace", "sans-serif", "emoji"]
+# Varian bold/italic (opsional; kalau dikomentari, otomatis turunan dari `font`)
+bold_font = "JetBrainsMono Nerd Font Mono:weight=bold"
+italic_font = "JetBrainsMono Nerd Font Mono:weight=medium:slant=italic"
+bold_italic_font = "JetBrainsMono Nerd Font Mono:weight=bold:slant=italic"
+# Tinggi baris (pengali, 0.7-3.0) dan jarak antar huruf dalam px (-2..24)
+# line_height = 1.0
+# letter_spacing = 0
+# Ukuran window awal dalam kolom/baris
+# columns = 80
+# rows = 24
+# Shell default (dipisah spasi buat argumen; kosong = pakai $SHELL)
+# shell = "fish"
+# Jumlah baris riwayat scrollback (0-100000)
+# scrollback = 2000
+
+# Tema siap pakai: default, dracula, nord, gruvbox, tokyo-night, solarized-dark
+# theme = "default"
+
+# Palet plain monochrome — sinkron dari wallpaper plain.png (sama dengan foot)
+background = "#171717"
+foreground = "#c4c4c4"
+cursor = "#f2f2f2"
+selection = "#f2f2f2"
+selection_foreground = "#171717"
+color0 = "#1f1f1f"
+color1 = "#d0d0d0"
+color2 = "#c8c8c8"
+color3 = "#e8e8e8"
+color4 = "#b8b8b8"
+color5 = "#dcdcdc"
+color6 = "#cccccc"
+color7 = "#e4e4e4"
+color8 = "#8e8e8e"
+color9 = "#f2f2f2"
+color10 = "#ededed"
+color11 = "#f2f2f2"
+color12 = "#d8d8d8"
+color13 = "#f5f5f5"
+color14 = "#eaeaea"
+color15 = "#ffffff"
+
+# Bentuk kursor: block, underline, beam/bar, hollow, hidden
+# cursor_shape = "block"
+# Kursor berkedip (true/false) dan interval kedip dalam milidetik (100-5000)
+# cursor_blink = false
+# cursor_blink_interval = 530
+
+# Padding dalam (logical px): semua sisi, atau per sisi
+# padding = 8
+# padding_left = 12
+# padding_right = 12
+# padding_top = 8
+# padding_bottom = 8
+
+# Opacity background 0.05-1.0 (Wayland ARGB)
+opacity = 0.90
+
+# Skala render Wayland: "auto", atau angka 1.0-4.0 (misal 1.25)
+# scale = "auto"
+
+# Bell/alert visual kedip layar saat karakter BEL masuk (true/false)
+# bell = true

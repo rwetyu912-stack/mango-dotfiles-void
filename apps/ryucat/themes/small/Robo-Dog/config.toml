@@ -1,0 +1,46 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "os", "wm", "cpu", "gpu", "memory", "wmtheme", "de", "uptime", "terminalfont"
+]
+
+logo = "ryucat-small-robo-dog"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+
+[colors]
+key = "32"
+
+[colors.modules]
+cpu = "blue"
+de = "32"
+gpu = "33"
+memory = "cyan"
+os = "red"
+terminalfont = "35"
+uptime = "33"
+wm = "32"
+wmtheme = "31"
+
+[keys]
+cpu = "{icon}"
+de = "{icon}"
+gpu = "{icon}"
+memory = "{icon}"
+os = "{icon}"
+terminalfont = "{icon}"
+uptime = "{icon}"
+wm = "{icon}"
+wmtheme = "{icon}"
+
+[disk]
+mount = "/"

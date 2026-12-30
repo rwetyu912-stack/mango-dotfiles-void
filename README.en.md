@@ -1,104 +1,96 @@
-# mango-dotfiles — Void Linux
+# mango-dotfiles — Arch + Void Linux
 
-[Bahasa Indonesia](README.md) · [English](README.en.md)
+[English](README.en.md) · [Bahasa Indonesia](README.md)
 
-[![Void Linux](https://img.shields.io/badge/Void%20Linux-rolling%20curated-478061?logo=voidlinux&logoColor=white)](https://voidlinux.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Full backup of my **MangoWC + Waybar + Mako** desktop setup (flat monochrome theme, wallpaper-synced palette) plus all **ryu\*** Rust projects (`ryufetch`, `ryuper`, `ryusupa`, `ryumart`, `ryulaunch`, `ryumoji`, `ryuway`, `ryushell`, `ryuvid`, `ryufimanager`, `ryucat`) in one repo.
 
-A **Void Linux** port of [`mango-dotfiles`](https://github.com/rwetyu912-stack/mango-dotfiles) (the Arch Linux version): a **MangoWC + Waybar + Mako** desktop with a flat theme (palette synced from the wallpaper), plus daily-driver scripts (`shot`, `set-wallpaper`, `powermenu`, etc.). Look and keybinds match the Arch version — only the system layer underneath differs.
+One-command, idempotent installer for **Arch Linux** (pacman/systemd) and **Void Linux** (xbps/runit). Existing configs are backed up to `~/.config-backup-<timestamp>`.
 
-## Differences from the Arch version
-
-| Thing | Arch (`mango-dotfiles`) | Void (this repo) |
-|---|---|---|
-| Packages | pacman/paru | `xbps-install` |
-| Bar, wallpaper, notifications | systemd user services | `exec_once` in the MangoWC config |
-| Power menu | `systemctl poweroff/reboot/suspend` | `loginctl` (elogind) or `sudo` fallback |
-| Restarting SDDM | `systemctl restart sddm` | `sv restart sddm` (runit) |
-| MangoWC package name | `mangowm` | `mangowc` (still 0.19.15) |
-| Shell | `fish` | `fish-shell` |
-| Browser | LibreWolf | Not in Void repos — use stock `firefox-esr`, or a manual tarball |
-
-The systemd-only `extras/` scripts (`journal-cap`, `switch-network`, `peras-disk`, `zram-max`) were **dropped** from this port.
-
-## Install
-
-### 1. Packages
+## One-command install
 
 ```bash
-sudo xbps-install -Syu
-sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
-    seatd dbus elogind sddm grim slurp wl-clipboard ImageMagick fastfetch \
-    wireplumber pipewire swaylock papirus-icon-theme papirus-folders \
-    xdg-desktop-portal-wlr wf-recorder cliphist micro sudo rofimoji \
-    nerd-fonts Thunar qt6ct firefox-esr libnotify brightnessctl \
-    NetworkManager polkit xdg-user-dirs
+curl -fsSL https://raw.githubusercontent.com/rwetyu912-stack/mango-dotfiles-void/main/install.sh | bash
 ```
 
-Void package-name notes: `Waybar` and `Thunar` are capitalized, `fish-shell` (not `fish`), and MangoWC ships as `mangowc`.
-
-### 2. runit services + seat group (once, as root)
-
-```bash
-sudo ln -s /etc/sv/seatd /var/service/
-sudo ln -s /etc/sv/dbus /var/service/
-sudo ln -s /etc/sv/sddm /var/service/
-sudo usermod -aG seat,video,audio <your-user>
-```
-
-Then **reboot**. `elogind` provides `loginctl` (used by the power menu); MangoWC gets its seat via `seatd`.
-
-### 3. Dotfiles
+Or clone and run:
 
 ```bash
 git clone https://github.com/rwetyu912-stack/mango-dotfiles-void
 cd mango-dotfiles-void && ./install.sh
 ```
 
-`install.sh` copies all configs + scripts into `$HOME` (old files are backed up to `~/.config-backup-<timestamp>`). Waybar, Mako, swaybg, PipeWire, WirePlumber, and `xdg-user-dirs-update` use **no services** — they autostart via `exec_once` in `config/mango/config.conf`, so there is nothing to enable manually.
-
-It also:
-
-- creates the `~/wallpaper/current.png` symlink used by `exec_once=swaybg`,
-- installs `mango.desktop` into `/usr/share/wayland-sessions/` when `sudo -n` works. Otherwise run it yourself:
+Options:
 
 ```bash
-sudo install -Dm644 config/wayland-sessions/mango.desktop /usr/share/wayland-sessions/mango.desktop
+./install.sh --no-packages   # skip system package install
+./install.sh --no-apps       # skip Rust app builds
 ```
 
-### 4. Login
+What the installer does:
 
-Pick the **MangoWC** session in SDDM (it shows up once `mango.desktop` is installed). Without a display manager it also works: from a TTY after login, run `mango` (seatd brokers device access).
+1. Detects Arch/Void, installs system packages + build dependencies (Rust/cargo, GTK4, Wayland, xkbcommon).
+2. Backs up and copies configs to `~/.config`, scripts to `~/.local/bin`, wallpapers to `~/wallpaper`.
+3. Void: appends an `exec_once` block to `config/mango/config.conf`, enables runit `seatd/dbus/sddm`, adds user to `seat,video,audio`.
+4. Arch: installs `systemd --user` units and enables `waybar`, `mako`, `swaybg`, `cliphist`, update/wallpaper timers.
+5. Builds every Rust app in `apps/` (`cargo build --release --locked`) and installs binaries to `~/.local/bin`, plus `ryucat`.
+6. Installs the `mango.desktop` Wayland session.
 
-### Quick troubleshooting
-
-| Symptom | Check |
-|---|---|
-| MangoWC session missing in SDDM | `ls /usr/share/wayland-sessions/mango.desktop` — install manually as above |
-| Bar/notifications/wallpaper missing | `pgrep -a 'waybar\|mako\|swaybg'`; check `exec_once` lines in `~/.config/mango/config.conf` |
-| Wallpaper reverts after reboot | `readlink ~/wallpaper/current.png` must point to the chosen file; use `set-wallpaper` |
-| No audio | `pgrep -a 'pipewire\|wireplumber'`; `wpctl status` |
-| Keybind scripts do nothing | paths in `config.conf` are absolute after `install.sh`; log out and back in |
-
-## Repo contents
-
-```
-config/
-├── waybar/        # flat 24px bar, │ separators, opacity 1
-├── mako/config    # flat notifications
-├── mango/config.conf   # compositor + binds + exec_once autostart
-├── foot/ fuzzel/ gtk-3.0/ gtk-4.0/ fish/ swaylock/ fastfetch/
-└── applications/  # NoDisplay entries for terminal launchers
-bin/               # shot, set-wallpaper, powermenu, waybar-*, etc.
-wallpaper/         # current.png (active symlink; swap + sync theme via set-wallpaper)
-docs/              # PACKAGES.md, SYSTEM.md, THEME.md
-```
-
-Swap wallpaper + sync the whole theme in one command:
+Log in to the **MangoWC/MangoWM** SDDM session (or run `mango` from a TTY). Change wallpaper + sync theme:
 
 ```bash
-set-wallpaper ~/wallpaper/name.png
+set-wallpaper ~/wallpaper/plain.png
 ```
 
-Details in [`docs/THEME.en.md`](docs/THEME.en.md). Package & service lists: [`docs/PACKAGES.en.md`](docs/PACKAGES.en.md) and [`docs/SYSTEM.en.md`](docs/SYSTEM.en.md).
+## Rust apps in `apps/`
+
+| App | Purpose | Backend / notes |
+|---|---|---|
+| `ryufetch` | System info | Distro logo (incl. Void), package count for pacman/xbps/dpkg/apk/flatpak |
+| `ryuper` | TUI text editor | Pure Rust, TOML config |
+| `ryusupa` | Cleaner/tuning/monitor GUI (egui/wgpu) | Arch: pacman/paccache/systemd. Void: xbps cache/orphans; systemd-only tuning returns clear error |
+| `ryumart` | GTK4 app store | Arch: pacman + paru/AUR. Void: `xbps-query`/`xbps-install`/`xbps-remove` (AUR page disabled) |
+| `ryulaunch` | Wayland launcher + `--dmenu` | Used by `powermenu`, `wallpaper-pick` |
+| `ryumoji` | Emoji picker | 1,914 embedded emojis |
+| `ryuway` | Wayland terminal | Default terminal in active keybinds |
+| `ryushell` | Wayland status bar | Auto-syncs wallpaper palette |
+| `ryuvid` | GTK4 video downloader | Config in `~/.config/ryuvid/settings.conf` |
+| `ryufimanager` | GTK4 file manager | Needs `gtk4-devel`, `gcc`, `pkg-config` |
+| `ryucat` | `ryufetch` theme pack | Non-Rust, 73 themes |
+
+Build deps installed by the script:
+
+- **Arch**: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`
+- **Void**: `base-devel rust cargo pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols vulkan-loader mesa`
+
+## Arch vs Void differences
+
+| Thing | Arch | Void |
+|---|---|---|
+| Packages | `pacman` / `paru` | `xbps-install` |
+| Bar, wallpaper, notifications | systemd user services | `exec_once` in `config/mango/config.conf` |
+| Power menu | `systemctl` | `loginctl` (elogind) + `zzzy`/`sudo` fallback |
+| Restart SDDM | `systemctl restart sddm` | `sv restart sddm` |
+| Package names | `mangowm`, `fish` | `mangowc`, `fish-shell` |
+| Browser | LibreWolf | `firefox-esr` (LibreWolf not packaged in Void) |
+| Update check | `checkupdates` + `paru -Qu` | `xbps-install -un` |
+| Auto update | `paru -Syu --noconfirm` | `sudo xbps-install -Suy` |
+| `ryumart` | pacman + AUR/paru | xbps (no AUR) |
+| `ryusupa` | pacman + systemd tuning | xbps cache/orphans (systemd tuning disabled) |
+
+## Repo layout
+
+```
+install.sh          # universal Arch + Void installer (+ curl bootstrap)
+config/             # active configs: waybar, mako, mango, foot, fuzzel, gtk, fish,
+                    # fastfetch, ryufetch/ryulaunch/ryuway/ryushell/ryuper/ryuvid,
+                    # mango-theme, matugen, systemd user units, wayland-sessions
+bin/                # daily scripts: shot, set-wallpaper, wallpaper-pick, powermenu,
+                    # mango-menu, auto-update, check-updates-notify, waybar-*, etc.
+wallpaper/          # active wallpaper collection (default plain.png)
+apps/               # sources of all ryu* projects (no target/ or .git)
+docs/               # PACKAGES.md, SYSTEM.md, THEME.md, WAYBAR.md
+```
+
+Details: [`docs/PACKAGES.md`](docs/PACKAGES.md) · services/autostart: [`docs/SYSTEM.md`](docs/SYSTEM.md) · theme: [`docs/THEME.en.md`](docs/THEME.en.md).
 
 Maintained by [@rwetyu912-stack](https://github.com/rwetyu912-stack).

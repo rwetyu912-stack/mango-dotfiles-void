@@ -1,0 +1,86 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "custom1", "chassis", "os", "kernel", "packages", "display", "terminal", "wm",
+  "custom2", "break", "custom3", "custom4", "cpu", "gpu", "custom5", "memory", "custom6",
+  "uptime", "custom7", "colors", "break"
+]
+
+[logo]
+source = "ryucat-visuals-aisaka"
+height = 18
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " : "
+key_width = 1
+colors_symbol = "circle"
+colors_padding_left = 2
+
+[colors]
+key = "red"
+
+[colors.modules]
+cpu = "blue"
+custom0 = "blue"
+custom5 = "magenta"
+custom6 = "red"
+display = "green"
+gpu = "blue"
+kernel = "red"
+memory = "magenta"
+os = "red"
+packages = "green"
+terminal = "yellow"
+uptime = "red"
+wm = "yellow"
+
+[keys]
+chassis = "  󰇺"
+cpu = "  "
+display = "  󰍹"
+gpu = "  󰊴"
+kernel = "  "
+memory = "  󰍛"
+os = "  󰣇"
+packages = "  󰏗"
+terminal = "  "
+uptime = "  󱫐"
+wm = "  󱗃"
+
+[disk]
+mount = "/"
+
+[[custom]]
+key = "  󰁘"
+command = "splash=$(hyprctl splash);echo $splash"
+
+[[custom]]
+value = "┌──────────────────────────────────────────┐"
+
+[[custom]]
+value = "└──────────────────────────────────────────┘"
+
+[[custom]]
+key = "  "
+value = "{user} @ {host}"
+
+[[custom]]
+value = "┌──────────────────────────────────────────┐"
+
+[[custom]]
+key = "  "
+command = "for f in /sys/class/drm/card*/device/uevent; do [ -r \"$f\" ] || continue; d=$(sed -n \"s/^DRIVER=//p\" \"$f\" | head -n 1); [ -n \"$d\" ] && { printf \"%s\\n\" \"$d\"; break; }; done"
+
+[[custom]]
+key = "  󱦟"
+command = "p=/; b=$(stat -c %W \"$p\" 2>/dev/null || echo 0); case \"$b\" in \"\"|*[!0-9]*) b=0;; esac; if [ \"$b\" -le 0 ]; then b=$(stat -c %Z \"$p\" 2>/dev/null || date +%s); fi; d=$(( ($(date +%s) - b) / 86400 )); printf '%s days' \"$d\""
+
+[[custom]]
+value = "└──────────────────────────────────────────┘"

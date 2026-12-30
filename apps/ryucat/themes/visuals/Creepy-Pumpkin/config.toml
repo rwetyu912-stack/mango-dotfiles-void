@@ -1,0 +1,93 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "custom0", "custom1", "custom2", "os", "kernel", "packages", "shell", "custom3",
+  "de", "wm", "lm", "wmtheme", "icons", "terminal", "custom4", "host", "cpu", "gpu", "disk",
+  "memory", "swap", "custom5", "sound", "player", "media"
+]
+
+[logo]
+source = "ryucat-visuals-creepy-pumpkin"
+width = 30
+height = 20
+
+[logo_padding]
+top = 4
+left = 0
+right = 0
+bottom = 0
+
+[display]
+separator = " ► "
+key_width = 1
+
+[colors]
+key = "blue"
+
+[colors.modules]
+cpu = "green"
+de = "blue"
+disk = "green"
+gpu = "green"
+host = "green"
+icons = "blue"
+kernel = "yellow"
+lm = "blue"
+media = "cyan"
+memory = "green"
+os = "yellow"
+packages = "yellow"
+player = "cyan"
+shell = "yellow"
+sound = "cyan"
+swap = "green"
+terminal = "blue"
+wm = "blue"
+wmtheme = "blue"
+
+[colors.values]
+custom0 = "35"
+custom1 = "33"
+
+[keys]
+cpu = " 🧠"
+de = " 🪟"
+disk = " 💾"
+gpu = " 🎮"
+host = " 💻"
+icons = " 🧩"
+kernel = " ⚙️"
+lm = " 🔐"
+media = " 🎬"
+memory = " 🧬"
+os = " 🧩"
+packages = " 📦"
+player = " 🎵"
+shell = " 🐚"
+sound = " 🔊"
+swap = " 🔄"
+terminal = " 🖥️"
+wm = " 🧭"
+wmtheme = " 🎨"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = " 👑 {user}@{host}"
+
+[[custom]]
+value = "───────────────────────────────────────────────────"
+
+[[custom]]
+value = " ✦ ✦ ✦  SYSTEM  ✦ ✦ ✦"
+
+[[custom]]
+value = " ✦ ✦ ✦  DESKTOP ✦ ✦ ✦"
+
+[[custom]]
+value = " ✦ ✦ ✦  Hardware  ✦ ✦ ✦"
+
+[[custom]]
+value = " ✦ ✦ ✦  Media  ✦ ✦ ✦"

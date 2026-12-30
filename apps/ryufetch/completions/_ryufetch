@@ -1,0 +1,83 @@
+#compdef ryufetch
+
+_ryufetch_modules() {
+    local -a mods
+    mods=(${(f)"$(ryufetch --list-modules 2>/dev/null | sed -n 's/^[0-9][0-9]*)  *\([^ ]*\) *:.*/\1/p' | tr '[:upper:]' '[:lower:]')"})
+    mods+=(custom custom0 custom1 custom2 custom3 custom4 custom5 custom6 custom7 custom8 custom9)
+    print -l -- $mods
+}
+
+_ryufetch_logos() {
+    local -a logos
+    logos=(${(f)"$(ryufetch --list-logos 2>/dev/null | grep -o '"[^"]*"' | tr -d '"')"})
+    logos+=(auto none)
+    print -l -- $logos
+}
+
+_ryufetch_structure() {
+    compset -P '*:'
+    local -a mods
+    mods=(${(f)"$(_ryufetch_modules)"})
+    compadd -a mods
+}
+
+_ryufetch_logo() {
+    local -a logos
+    logos=(${(f)"$(_ryufetch_logos)"})
+    compadd -a logos
+    _files
+}
+
+_ryufetch_config() {
+    compadd -- none
+    _files
+}
+
+_ryufetch_color() {
+    local -a colors
+    colors=(black red green yellow blue magenta cyan white gray
+        bright_black bright_red bright_green bright_yellow
+        bright_blue bright_magenta bright_cyan bright_white)
+    compadd -a colors
+}
+
+_ryufetch() {
+    _arguments -s -S \
+        '(-h --help)'{-h,--help}'[Tampilkan bantuan]' \
+        '(-v --version)'{-v,--version}'[Tampilkan versi]' \
+        '--version-raw[Tampilkan versi mentah]' \
+        '--list-config-paths[Tampilkan path pencarian config]' \
+        '--list-modules[Tampilkan modul yang didukung]' \
+        '--list-logos[Tampilkan logo bawaan + custom]' \
+        '--print-logos[Cetak semua logo]' \
+        '--print-structure[Tampilkan struktur modul default]' \
+        '(-j --json)'{-j,--json}'[Output JSON]::bool:(true false)' \
+        '(-c --config)'{-c,--config}'[Pakai file config TOML]:config:_ryufetch_config' \
+        '--gen-config[Generate config TOML]::path:_files' \
+        '--check[Cek config, modul, logo, dan warna]' \
+        '--doctor[Alias untuk --check]' \
+        '(-l --logo)'{-l,--logo}'[Nama logo bawaan, file, auto, atau none]:logo:_ryufetch_logo' \
+        '--no-logo[Sembunyikan logo]' \
+        '--file[Path file logo]:file:_files' \
+        '--logo-width[Lebar logo PNG (sel)]:width:' \
+        '--logo-height[Tinggi logo PNG (sel)]:height:' \
+        '--logo-protocol[Protokol logo PNG]:protocol:(auto kitty off)' \
+        '--logo-padding[Padding kiri & kanan logo]:n:' \
+        '--logo-padding-left[Padding kiri logo]:n:' \
+        '--logo-padding-right[Padding kanan logo]:n:' \
+        '--logo-padding-top[Padding atas logo]:n:' \
+        '--logo-padding-bottom[Padding bawah logo]:n:' \
+        '(-s --structure)'{-s,--structure}'[Pilih/urutkan modul]:modules:_ryufetch_structure' \
+        '--separator[Separator key-value]:separator:' \
+        '--key-type[Tipe label key]:type:(string icon both)' \
+        '--key-width[Lebar kolom key (0 = otomatis)]:width:' \
+        '--pipe[Matikan warna untuk pipe/script]::bool:(true false)' \
+        '--accent[Warna accent utama]:color:_ryufetch_color' \
+        '--key-color[Override warna key]:color:_ryufetch_color' \
+        '--value-color[Override warna value]:color:_ryufetch_color' \
+        '--title-color[Override warna title]:color:_ryufetch_color' \
+        '--separator-color[Override warna separator]:color:_ryufetch_color' \
+        '--logo-color[Override warna logo]:color:_ryufetch_color'
+}
+
+_ryufetch "$@"

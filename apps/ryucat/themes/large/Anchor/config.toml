@@ -1,0 +1,73 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "title", "custom0", "os", "host", "kernel", "uptime", "break", "packages", "shell",
+  "display", "wm", "terminal", "break", "cpu", "gpu", "memory", "disk", "break", "colors",
+  "custom1", "custom2"
+]
+
+logo = "ryucat-large-anchor"
+
+[logo_padding]
+top = 3
+left = 0
+right = 6
+bottom = 0
+
+[display]
+separator = " : "
+key_width = 1
+colors_symbol = "circle"
+
+[colors]
+key = "blue"
+title = "cyan"
+logo = "blue"
+
+[colors.modules]
+cpu = "blue"
+disk = "blue"
+display = "blue"
+gpu = "blue"
+host = "blue"
+kernel = "blue"
+memory = "blue"
+os = "blue"
+packages = "blue"
+shell = "blue"
+terminal = "blue"
+uptime = "blue"
+wm = "blue"
+
+[colors.values]
+custom0 = "34"
+custom1 = "34"
+custom2 = "30"
+
+[keys]
+cpu = "⚙️"
+disk = "🛖"
+display = "🖥️"
+gpu = "⚡"
+host = "🏗️"
+kernel = "🧬"
+memory = "🧠"
+os = "🏴‍☠️"
+packages = "📦"
+shell = "🐚"
+terminal = "⚓"
+uptime = "⏳"
+wm = "🧭"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "────────────────────────────────────────────────────"
+
+[[custom]]
+value = "────────────────────────────────────────────────────"
+
+[[custom]]
+value = "\"A smooth sea never made a skilled sailor\""

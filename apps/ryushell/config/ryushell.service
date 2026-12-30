@@ -1,0 +1,17 @@
+[Unit]
+Description=ryushell status bar for MangoWM
+PartOf=mango-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# systemd user manager kadang nggak punya WAYLAND_DISPLAY/MANGO_INSTANCE_SIGNATURE
+# yang fresh; wrapper ini cari socket Wayland yang hidup dan biarin ryushell
+# auto-detect socket Mango sendiri (env signature yang basi di-unset).
+# "$$" = literal "$" buat systemd, biar dieksekusi shell.
+ExecStart=/bin/sh -c 'export XDG_RUNTIME_DIR="$${XDG_RUNTIME_DIR:-/run/user/$$(id -u)}"; if [ -z "$$WAYLAND_DISPLAY" ] || [ ! -S "$$XDG_RUNTIME_DIR/$$WAYLAND_DISPLAY" ]; then for s in "$$XDG_RUNTIME_DIR"/wayland-*; do [ -S "$$s" ] && export WAYLAND_DISPLAY="$$(basename "$$s")" && break; done; fi; unset MANGO_INSTANCE_SIGNATURE; exec "$$HOME/.local/bin/ryushell"'
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=mango-session.target

@@ -1,0 +1,61 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "custom1", "custom2", "os", "kernel", "uptime", "packages", "custom3", "cpu",
+  "memory", "disk", "custom4", "break", "colors"
+]
+
+logo = "ryucat-small-fancy-love"
+
+[logo_padding]
+top = 1
+left = 0
+right = 6
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 1
+
+[colors]
+key = "bright_black"
+
+[colors.modules]
+cpu = "red"
+disk = "bright_white"
+kernel = "cyan"
+memory = "magenta"
+os = "blue"
+packages = "green"
+uptime = "yellow"
+
+[colors.values]
+custom1 = "90"
+
+[keys]
+cpu = " "
+disk = " "
+kernel = " "
+memory = " "
+os = " "
+packages = " "
+uptime = " "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "┌───────────────────────────"
+
+[[custom]]
+value = "  󰌽   {user} • Fastfetch  󰌽"
+
+[[custom]]
+value = "├───────────────────────────"
+
+[[custom]]
+value = "├───────────────────────────"
+
+[[custom]]
+value = "└───────────────────────────"

@@ -1,0 +1,43 @@
+#!/bin/sh
+# Edit file sistem pakai ryuper + doas (ala sudoedit).
+set -eu
+
+usage() {
+    echo "Pakai: ryudo FILE" >&2
+    exit 2
+}
+
+[ "$#" -eq 1 ] || usage
+target=$1
+[ -e "$target" ] || { echo "ryudo: file tidak ada: $target" >&2; exit 1; }
+command -v doas >/dev/null 2>&1 || { echo "ryudo: doas tidak ditemukan" >&2; exit 1; }
+editor=${RYUPER_BIN:-ryuper}
+command -v "$editor" >/dev/null 2>&1 || { echo "ryudo: ryuper tidak ditemukan" >&2; exit 1; }
+
+tmpdir=$(mktemp -d "${TMPDIR:-/tmp}/ryudo.XXXXXX") || exit 1
+tmp="$tmpdir/$(basename -- "$target")"
+cleanup() {
+    rm -rf -- "$tmpdir"
+}
+trap cleanup EXIT HUP INT TERM
+
+if ! cat -- "$target" >"$tmp" 2>/dev/null; then
+    if ! doas cat -- "$target" >"$tmp"; then
+        echo "ryudo: gagal membaca $target" >&2
+        exit 1
+    fi
+fi
+
+sum_before=$(sha256sum -- "$tmp" | cut -d' ' -f1)
+"$editor" "$tmp"
+sum_after=$(sha256sum -- "$tmp" | cut -d' ' -f1)
+
+if [ "$sum_before" = "$sum_after" ]; then
+    exit 0
+fi
+
+if [ -w "$target" ]; then
+    cat -- "$tmp" >"$target"
+else
+    doas tee -- "$target" <"$tmp" >/dev/null
+fi

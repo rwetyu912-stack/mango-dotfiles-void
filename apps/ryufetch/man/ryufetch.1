@@ -1,0 +1,183 @@
+.TH RYUFETCH 1 "2026-12-26" "ryufetch 1.0.0" "User Commands"
+.SH NAME
+ryufetch \- fast system information fetch tool written in Rust
+.SH SYNOPSIS
+.B ryufetch
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B ryufetch
+menampilkan informasi sistem (OS, host, kernel, uptime, paket, shell, desktop,
+CPU, GPU, memori, disk, jaringan, dan lainnya) dengan logo ASCII di kiri serta
+blok info di kanan. Konfigurasi memakai file TOML dan warna mendukung ANSI,
+256-color, truecolor, serta hex.
+.SH INFORMATIVE OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Tampilkan bantuan.
+.TP
+.BR \-v ", " \-\-version
+Tampilkan versi beserta arsitektur.
+.TP
+.B \-\-version\-raw
+Tampilkan versi mentah (\fImajor.minor.patch\fR).
+.TP
+.B \-\-list\-config\-paths
+Tampilkan urutan path pencarian config.
+.TP
+.B \-\-list\-modules
+Tampilkan semua modul yang didukung.
+.TP
+.B \-\-list\-logos
+Tampilkan logo bawaan (beserta alias) dan logo custom.
+.TP
+.B \-\-print\-logos
+Cetak ASCII art semua logo.
+.TP
+.B \-\-print\-structure
+Tampilkan struktur modul default.
+.TP
+.BR \-j ", " \-\-json [=\fIBOOL\fR]
+Output dalam format JSON.
+.SH CONFIG OPTIONS
+.TP
+.BR \-c ", " \-\-config " " \fIPATH\fR|\fInone\fR
+Pakai file config TOML tertentu; \fInone\fR memakai default bawaan tanpa
+membaca file config.
+.TP
+.B \-\-gen\-config " " [\fIPATH\fR]
+Generate config TOML. Di terminal interaktif membuka TUI generator; di
+non-TTY menulis template lengkap langsung ke \fIPATH\fR (default
+\fI~/.config/ryufetch/config.toml\fR).
+.TP
+.BR \-\-check ", " \-\-doctor
+Cek config aktif: modul tidak dikenal, warna tidak valid, logo yang gagal
+di-resolve, dan jumlah custom entry. Keluar dengan status 1 kalau ada masalah.
+.SH LOGO OPTIONS
+.TP
+.BR \-l ", " \-\-logo " " \fINAME\fR|\fIPATH\fR|\fIauto\fR|\fInone\fR
+Pilih logo bawaan, file ASCII/PNG, \fIauto\fR (cocok dengan distro), atau
+\fInone\fR. Nilai \fIsmall\fR atau \fIauto_small\fR memilih varian
+\fI*_small\fR dengan fallback \fILinux_small\fR. Logo PNG dirender lewat
+Kitty graphics protocol (ryuway/kitty/wezterm/ghostty) dan otomatis jatuh ke
+placeholder teks di terminal yang tidak mendukung.
+.TP
+.B \-\-no\-logo
+Sembunyikan logo.
+.TP
+.B \-\-file " " \fIPATH\fR
+Singkatan untuk \fB\-\-logo\fR \fIPATH\fR.
+.TP
+.BR \-\-logo\-width " " \fIN\fR
+Lebar logo PNG dalam sel terminal.
+.TP
+.BR \-\-logo\-height " " \fIN\fR
+Tinggi logo PNG dalam sel terminal (default 16 kalau tidak diisi).
+.TP
+.BR \-\-logo\-protocol " " \fIauto\fR|\fIkitty\fR|\fIoff\fR
+Paksa protokol grafis logo PNG. \fIoff\fR menampilkan placeholder teks.
+.TP
+.BR \-\-logo\-padding " " \fIN\fR
+Padding kiri dan kanan logo.
+.TP
+.BR \-\-logo\-padding\-left ", " \-\-logo\-padding\-right ", " \-\-logo\-padding\-top ", " \-\-logo\-padding\-bottom " " \fIN\fR
+Atur padding logo per sisi.
+.SH DISPLAY OPTIONS
+.TP
+.BR \-s ", " \-\-structure " " \fILIST\fR
+Pilih dan urutkan modul, dipisah dengan \fI:\fR (koma atau spasi juga
+diterima).
+.TP
+.BR \-\-separator " " \fISTR\fR
+Separator key-value (default \fI": "\fR).
+.TP
+.BR \-\-key\-type " " \fIstring\fR|\fIicon\fR|\fIboth\fR
+Gaya label key.
+.TP
+.BR \-\-key\-width " " \fIN\fR
+Lebar kolom key; \fI0\fR berarti otomatis mengikuti key terpanjang.
+.TP
+.BR \-\-pipe [=\fIBOOL\fR]
+Matikan warna, cocok untuk pipe atau script.
+.SH COLOR OPTIONS
+.TP
+.BR \-\-accent " " \fICOLOR\fR
+Ganti warna key, title, separator, dan semua key modul.
+.TP
+.BR \-\-key\-color ", " \-\-value\-color ", " \-\-title\-color ", " \-\-separator\-color ", " \-\-logo\-color " " \fICOLOR\fR
+Override warna masing-masing komponen. Override eksplisit menghapus override
+per-modul yang terkait.
+.PP
+Format \fICOLOR\fR: nama ANSI (\fIred\fR, \fIbright_cyan\fR, \fIgray\fR),
+kode SGR (\fI38;5;210\fR), truecolor (\fI38;2;R;G;B\fR), atau hex
+(\fI#ff79c6\fR). Nilai \fIdefault\fR, \fInone\fR, \fIreset\fR, \fI0\fR,
+dan \fI39\fR menghapus warna.
+.SH CONFIGURATION
+Config dicari di:
+.PP
+.RS 4
+\fI$XDG_CONFIG_HOME/ryufetch/config.toml\fR (default \fI~/.config/ryufetch/config.toml\fR)
+.br
+\fI/etc/ryufetch/config.toml\fR
+.RE
+.PP
+Bagian utama yang didukung: \fImodules\fR, \fIlogo\fR (string atau tabel
+\fIsource\fR/\fIwidth\fR/\fIheight\fR/\fIpadding\fR buat PNG),
+\fIlogo_padding\fR, \fI[display]\fR (\fIseparator\fR, \fIkey_type\fR,
+\fIkey_width\fR, \fIcolor\fR, \fIbright\fR, \fIpipe\fR,
+\fIlogo_protocol\fR, \fIcolors_symbol\fR, \fIcolors_padding_left\fR,
+\fIcolors_padding_right\fR), \fI[colors]\fR
+(\fIkey\fR, \fItitle\fR, \fItitle_user\fR, \fItitle_at\fR, \fItitle_host\fR,
+\fIlogo\fR, \fIoutput\fR, \fIseparator\fR), \fI[colors.modules]\fR,
+\fI[colors.values]\fR, \fI[keys]\fR, \fI[disk]\fR, \fI[datetime]\fR, dan
+\fI[[custom]]\fR.
+.PP
+Key modul dapat memakai placeholder \fI{icon}\fR yang diganti ikon modul saat
+render. Custom entry mendukung placeholder \fI{user}\fR, \fI{host}\fR,
+\fI{distro}\fR, \fI{kernel}\fR, \fI{uptime}\fR, dan \fI{shell}\fR.
+.SH FILES
+.TP
+.I ~/.config/ryufetch/config.toml
+Config utama pengguna.
+.TP
+.I /etc/ryufetch/config.toml
+Config sistem.
+.TP
+.I ~/.config/ryufetch/logos/
+Folder logo custom pengguna.
+.TP
+.I ~/.local/share/ryufetch/logos/
+Folder logo custom alternatif.
+.TP
+.I /usr/share/ryufetch/logos/
+Folder logo custom sistem.
+.SH EXAMPLES
+.TP
+.B ryufetch
+Tampilan default memakai config aktif.
+.TP
+.B ryufetch \-c none
+Pakai default bawaan tanpa membaca config.
+.TP
+.B ryufetch \-l Arch_small \-s title:os:kernel:cpu:memory
+Pilih logo dan modul tertentu.
+.TP
+.B ryufetch \-\-accent '#ff79c6' \-\-pipe
+Ganti accent sekali jalan tanpa warna ANSI.
+.TP
+.B ryufetch \-\-check
+Validasi config aktif.
+.TP
+.B ryufetch \-\-gen\-config ~/ryu.toml
+Generate config baru.
+.SH EXIT STATUS
+.TP
+.B 0
+Sukses.
+.TP
+.B 1
+Config, logo, atau operasi gagal; juga saat \fB\-\-check\fR menemukan masalah.
+.TP
+.B 2
+Argumen CLI tidak valid.
+.SH SEE ALSO
+.BR fastfetch (1)

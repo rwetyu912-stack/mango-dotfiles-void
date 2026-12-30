@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Menu cepat compositor (MangoWC / DragonWM) — pakai fuzzel
+set -euo pipefail
+
+term="ryuway"
+command -v ryuway >/dev/null 2>&1 || term="foot"
+editor="ryuper"
+command -v ryuper >/dev/null 2>&1 || editor="micro"
+
+restart_swaybg() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet swaybg.service 2>/dev/null; then
+        systemctl --user restart swaybg.service
+    else
+        pkill -u "$UID" -x swaybg 2>/dev/null || true
+        setsid -f swaybg -i "$HOME/wallpaper/current.png" -m fill >/dev/null 2>&1
+    fi
+}
+
+restart_waybar() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet waybar.service 2>/dev/null; then
+        systemctl --user restart waybar.service
+    else
+        pkill -u "$UID" -x waybar 2>/dev/null || true
+        setsid -f waybar >/dev/null 2>&1
+    fi
+}
+
+restart_mako() {
+    if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet mako.service 2>/dev/null; then
+        systemctl --user restart mako.service
+    else
+        pkill -u "$UID" -x mako 2>/dev/null || true
+        setsid -f mako >/dev/null 2>&1
+    fi
+}
+
+menu_action() {
+    case "$1" in
+        wallpaper-tokyo) ln -sfn tokyo.png "$HOME/wallpaper/current.png"; restart_swaybg ;;
+        wallpaper-hujan) ln -sfn hujan.png "$HOME/wallpaper/current.png"; restart_swaybg ;;
+        wallpaper-random) "$HOME/.local/bin/rotate-wallpaper" ;;
+        edit-mango) "$term" -e "$editor" "$HOME/.config/mango/config.conf" ;;
+        edit-dragon) "$term" -e "$editor" "$HOME/.config/dragonwm/config.toml" ;;
+        edit-ryushell) "$term" -e "$editor" "$HOME/.config/ryushell/config.toml" ;;
+        edit-waybar) "$term" -e "$editor" "$HOME/.config/waybar/config-mango.jsonc" ;;
+        edit-fish) "$term" -e "$editor" "$HOME/.config/fish/config.fish" ;;
+        reload-dragon) pkill -HUP -x dragonwm 2>/dev/null || true ;;
+        reload-ryushell) pkill -USR1 -x ryushell 2>/dev/null || true ;;
+        reload-waybar) restart_waybar ;;
+        reload-mako) restart_mako ;;
+        check-updates) "$HOME/.local/bin/check-updates-notify" ;;
+        update-system)
+            if command -v paru >/dev/null 2>&1; then "$term" -e paru -Syu
+            elif command -v xbps-install >/dev/null 2>&1; then "$term" -e sudo xbps-install -Suy
+            else "$term" -e sudo pacman -Syu; fi ;;
+        timeshift-create) "$term" -e sudo timeshift --create --comments manual ;;
+        timeshift-list) "$term" -e sudo timeshift --list ;;
+        power) "$HOME/.local/bin/powermenu" ;;
+    esac
+}
+
+if [[ "${XDG_CURRENT_DESKTOP:-}" == *[Dd]ragon* ]]; then
+  prompt="dragonwm> "
+  items=(
+    $'🖼️  Wallpaper (tokyo.png)\twallpaper-tokyo'
+    $'🖼️  Wallpaper (hujan.png)\twallpaper-hujan'
+    $'🔀  Wallpaper acak\twallpaper-random'
+    $'⚙️  Edit DragonWM config\tedit-dragon'
+    $'⚙️  Edit Ryushell config\tedit-ryushell'
+    $'🔄  Reload DragonWM config\treload-dragon'
+    $'🔄  Reload Ryushell\treload-ryushell'
+    $'🔔  Restart Mako\treload-mako'
+    $'📸  Snapshot Timeshift (manual)\ttimeshift-create'
+    $'📋  List snapshot\ttimeshift-list'
+    $'🔍  Cek update\tcheck-updates'
+    $'📦  Update sistem\tupdate-system'
+    $'🔧  Edit fish config\tedit-fish'
+    $'🛑  Power menu\tpower'
+  )
+  lines=14
+else
+  prompt="mango> "
+  items=(
+    $'🖼️  Wallpaper (tokyo.png)\twallpaper-tokyo'
+    $'🖼️  Wallpaper (hujan.png)\twallpaper-hujan'
+    $'🔀  Wallpaper acak\twallpaper-random'
+    $'⚙️  Edit MangoWC config\tedit-mango'
+    $'⚙️  Edit Waybar Mango\tedit-waybar'
+    $'🔄  Reload Waybar\treload-waybar'
+    $'🔔  Reload Mako\treload-mako'
+    $'📸  Snapshot Timeshift (manual)\ttimeshift-create'
+    $'📋  List snapshot\ttimeshift-list'
+    $'🔍  Cek update\tcheck-updates'
+    $'📦  Update sistem\tupdate-system'
+    $'🔧  Edit fish config\tedit-fish'
+    $'🛑  Power menu\tpower'
+  )
+  lines=13
+fi
+
+choice=$(printf '%s\n' "${items[@]}" | cut -f1 | fuzzel --dmenu --prompt "$prompt" --width 40 --lines "$lines" 2>/dev/null) || exit 0
+
+for item in "${items[@]}"; do
+  if [[ "${item%%$'\t'*}" == "$choice" ]]; then
+    menu_action "${item#*$'\t'}"
+    exit 0
+  fi
+done

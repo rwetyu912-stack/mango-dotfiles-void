@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ryuper
+Comment=Editor teks terminal ringan
+Exec=foot -e ryuper %f
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;
+StartupNotify=false

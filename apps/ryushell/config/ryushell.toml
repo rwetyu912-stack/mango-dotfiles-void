@@ -1,0 +1,64 @@
+# ryushell — konfigurasi bar shell Wayland untuk MangoWC
+# Simpel: ubah angka/warna di bawah, simpan file, langsung apply (auto-reload).
+# Warna pakai hex: #RRGGBB atau #RRGGBBAA.
+# Kalau ada yang salah ketik, bar tetap jalan pakai config lama.
+
+[bar]
+height = 24              # tinggi bar (pixel)
+padding = 0              # jarak konten ke tepi kiri/kanan bar
+tag_padding_x = 3        # padding kiri-kanan tiap nomor workspace
+tag_gap = 0              # jarak antar nomor workspace
+tag_min_width = 22       # lebar minimum kotak workspace
+separator = "│"          # karakter pemisah antar bagian
+separator_padding = 5    # padding kiri-kanan karakter pemisah
+underline_height = 2     # tebal garis bawah aksen
+host_padding = 8         # padding kiri-kanan teks user@host
+host_underline = false   # kasih garis bawah di user@host? (gaya ironbar: false)
+widget_padding = 10      # padding kiri-kanan widget kanan (RAM/kernel/jam)
+title_max_chars = 42     # batas karakter judul window sebelum dipotong ...
+show_title = true        # tampilkan judul/appid window aktif
+show_host = true         # tampilkan user@host ~
+show_ram = true          # tampilkan RAM
+show_kernel = true       # tampilkan versi kernel
+show_clock = true        # tampilkan jam
+window_label = "appid"   # teks window: "appid" atau "title"
+show_window_icon = false # ikon kecil sebelum nama window
+ram_format = "{used}/{total}G"  # format RAM; {used} & {total} otomatis 2 desimal
+clock_format = "%d %b %Y %H:%M" # format jam (strftime)
+
+[font]
+family = "JetBrainsMono Nerd Font"
+size = 13.3              # ukuran teks utama (pixel)
+bold = true              # teks utama tebal (gaya ironbar: true)
+separator_size = 11.0    # ukuran karakter pemisah
+fallbacks = ["Symbols Nerd Font Mono", "Symbols Nerd Font", "Noto Sans Symbols2", "DejaVu Sans"]
+
+[theme]
+# Auto-sync warna bar dari palet tema sistem/wallpaper (dibuat set-wallpaper).
+# Default baca: ~/.config/mango-theme/palette.conf (atau $XDG_CONFIG_HOME).
+# File nggak ada = tetap pakai warna [colors] di bawah.
+auto_sync = true
+palette_path = ""        # kosong = otomatis; bisa isi path lain (~/... didukung)
+
+[colors]
+# Warna utama (tema monokrom — fallback kalau palette.conf nggak ada)
+background = "#171717"
+
+active = "#F2F2F2"
+hover_text = "#F2F2F2"
+hover_background = "#262626"
+occupied = "#E4E4E4"      # workspace yang ada window/program (kontras)
+inactive = "#6B6B6B"
+urgent = "#D0D0D0"
+appid = "#C8C8C8"
+title = "#E4E4E4"
+separator = "#3A3A3A"
+
+host = "#C4C4C4"
+host_underline = "#F2F2F2"   # dipakai kalau bar.host_underline = true
+ram = "#D4D4D4"
+ram_underline = "#D4D4D4"
+cpu = "#C8C8C8"
+cpu_underline = "#C8C8C8"
+clock = "#E0E0E0"
+clock_underline = "#E0E0E0"

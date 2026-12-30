@@ -1,0 +1,17 @@
+[package]
+name = "ryumart"
+version = "0.2.0"
+edition = "2021"
+description = "Toko aplikasi Arch/Void Linux (pacman/AUR atau xbps) ditulis pakai Rust + GTK4"
+license = "MIT"
+
+[dependencies]
+gtk4 = "0.9"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

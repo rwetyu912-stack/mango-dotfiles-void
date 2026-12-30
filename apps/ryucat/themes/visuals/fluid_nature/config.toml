@@ -1,0 +1,73 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "break", "os", "kernel", "uptime", "packages", "break", "host", "cpu", "gpu",
+  "display", "break", "memory", "swap", "disk", "break", "de", "wm", "terminal", "shell",
+  "break", "custom1"
+]
+
+[logo]
+source = "ryucat-visuals-fluid-nature"
+height = 16
+
+[logo_padding]
+top = 4
+left = 0
+right = 2
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 1
+
+[colors]
+key = "38;2;130;167;91"
+output = "38;2;240;244;247"
+
+[colors.modules]
+cpu = "38;2;246;196;69"
+de = "38;2;104;120;136"
+disk = "38;2;96;134;57"
+display = "38;2;246;196;69"
+gpu = "38;2;246;196;69"
+host = "38;2;246;196;69"
+kernel = "38;2;130;167;91"
+memory = "38;2;96;134;57"
+os = "38;2;130;167;91"
+packages = "38;2;130;167;91"
+shell = "38;2;104;120;136"
+swap = "38;2;96;134;57"
+terminal = "38;2;104;120;136"
+uptime = "38;2;130;167;91"
+wm = "38;2;104;120;136"
+
+[colors.values]
+custom0 = "38;2;130;167;91"
+custom1 = "38;2;96;134;57"
+
+[keys]
+cpu = ""
+de = "󰧨"
+disk = ""
+display = "󰍹"
+gpu = "󰢮"
+host = "󰌢"
+kernel = "󰒋"
+memory = ""
+os = "󰣇"
+packages = "󰏖"
+shell = ""
+swap = "󰓡"
+terminal = ""
+uptime = "󰅐"
+wm = ""
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "╭─  {user} · 󰇅 {host}"
+
+[[custom]]
+value = "  ● ● ● ● ● ● ● ●"

@@ -1,0 +1,6 @@
+/* Waybar colors from matugen */
+@define-color bg      {{colors.background}};
+@define-color fg      {{colors.foreground}};
+@define-color accent  {{colors.primary}};
+@define-color error   {{colors.error}};
+@define-color surface {{colors.surface}};

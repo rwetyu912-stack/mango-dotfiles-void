@@ -1,0 +1,94 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "custom0", "host", "cpu", "gpu", "memory", "disk", "custom1", "break", "custom2",
+  "os", "kernel", "packages", "shell", "break", "de", "lm", "wm", "wmtheme", "custom3",
+  "custom4", "break", "custom5", "custom6", "uptime", "custom7", "break"
+]
+
+logo = "ryucat-large-metocat"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+
+[colors]
+key = "green"
+
+[colors.modules]
+cpu = "green"
+custom3 = "blue"
+custom6 = "magenta"
+de = "blue"
+disk = "green"
+gpu = "green"
+host = "green"
+kernel = "yellow"
+lm = "blue"
+memory = "green"
+os = "yellow"
+packages = "yellow"
+shell = "yellow"
+uptime = "magenta"
+wm = "blue"
+wmtheme = "blue"
+
+[colors.values]
+custom0 = "90"
+custom1 = "90"
+custom2 = "90"
+custom4 = "90"
+custom5 = "90"
+custom7 = "90"
+
+[keys]
+cpu = "│ ├"
+de = ""
+disk = "└ └"
+gpu = "│ ├󰍛"
+host = ""
+kernel = "│ ├"
+lm = "│ ├"
+memory = "│ ├󰍛"
+os = ""
+packages = "│ ├󰏖"
+shell = "└ └"
+uptime = "  {icon}"
+wm = "│ ├"
+wmtheme = "│ ├󰉼"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "┌──────────────────────Hardware──────────────────────┐"
+
+[[custom]]
+value = "└────────────────────────────────────────────────────┘"
+
+[[custom]]
+value = "┌──────────────────────Software──────────────────────┐"
+
+[[custom]]
+key = "└ └󰍛"
+command = "for f in /sys/class/drm/card*/device/uevent; do [ -r \"$f\" ] || continue; d=$(sed -n \"s/^DRIVER=//p\" \"$f\" | head -n 1); [ -n \"$d\" ] && { printf \"%s\\n\" \"$d\"; break; }; done"
+
+[[custom]]
+value = "└────────────────────────────────────────────────────┘"
+
+[[custom]]
+value = "┌────────────────────Uptime / Age────────────────────┐"
+
+[[custom]]
+key = "  {icon}"
+command = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+
+[[custom]]
+value = "└────────────────────────────────────────────────────┘"

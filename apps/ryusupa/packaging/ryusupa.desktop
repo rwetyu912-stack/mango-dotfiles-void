@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Ryusupa
+GenericName=System Cleaner, Tuning & Monitor
+Comment=Minimal system cleaner, essential tuning, dan monitor untuk Arch Linux
+Exec=ryusupa
+Icon=ryusupa
+Terminal=false
+Categories=System;
+Keywords=cleaner;system;cache;pacman;journal;trash;tuning;scheduler;scx;zram;monitor;process;arch;
+StartupWMClass=ryusupa
+Actions=Cleaner;Tuning;Monitor;
+
+[Desktop Action Cleaner]
+Name=Open Cleaner
+Exec=ryusupa --cleaner
+
+[Desktop Action Tuning]
+Name=Open Tuning
+Exec=ryusupa --tuning
+
+[Desktop Action Monitor]
+Name=Open Monitor
+Exec=ryusupa --monitor

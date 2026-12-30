@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Putar wallpaper harian: ganti symlink current.png + restart swaybg.
+# Sengaja nggak nyentuh theme SDDM supaya wallpaper login tetap hujan.png.
+set -euo pipefail
+WALL="$HOME/wallpaper"
+
+mapfile -t list < <(find "$WALL" -maxdepth 1 -type f \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) \
+    ! -name 'current.png' | sort)
+((${#list[@]})) || exit 0
+
+current=$(readlink -f "$WALL/current.png" 2>/dev/null || true)
+choices=()
+for f in "${list[@]}"; do
+    [[ "$f" == "$current" ]] || choices+=("$f")
+done
+((${#choices[@]})) || choices=("${list[@]}")
+
+pick=$(printf '%s\n' "${choices[@]}" | shuf -n1)
+ln -sfn "$(basename "$pick")" "$WALL/current.png"
+if systemctl --user is-active --quiet swaybg.service 2>/dev/null; then
+    systemctl --user restart swaybg.service
+else
+    pkill -u "$UID" -x swaybg 2>/dev/null || true
+    setsid -f swaybg -i "$WALL/current.png" -m fill >/dev/null 2>&1
+fi
+notify-send -u low -i preferences-desktop-wallpaper 'Wallpaper berganti' "$(basename "$pick")"

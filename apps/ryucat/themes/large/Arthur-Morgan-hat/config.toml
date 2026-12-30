@@ -1,0 +1,87 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "title", "custom0", "custom1", "os", "kernel", "uptime", "packages", "break",
+  "custom2", "de", "wm", "terminal", "shell", "break", "custom3", "cpu", "gpu", "memory",
+  "disk", "break", "custom4", "localip", "break", "colors", "break", "custom5"
+]
+
+logo = "ryucat-large-arthur-morgan-hat"
+
+[logo_padding]
+top = 1
+left = 2
+right = 2
+bottom = 0
+
+[display]
+separator = " │ "
+key_width = 1
+
+[colors]
+key = "34"
+title_user = "35"
+title_at = "35"
+title_host = "35"
+logo = "37"
+
+[colors.modules]
+cpu = "34"
+de = "32"
+disk = "34"
+gpu = "34"
+kernel = "34"
+localip = "33"
+memory = "34"
+os = "34"
+packages = "34"
+shell = "32"
+terminal = "32"
+uptime = "34"
+wm = "32"
+
+[colors.values]
+custom0 = "35"
+custom1 = "34"
+custom2 = "32"
+custom3 = "34"
+custom4 = "33"
+custom5 = "90"
+
+[keys]
+colors = "󰌁 "
+cpu = "󰻠 "
+de = "󰧨 "
+disk = "󰋊 "
+gpu = "󰢮 "
+kernel = "󰏗 "
+localip = "󰩟 "
+memory = "󰍛 "
+os = "󰋷 "
+packages = "󰏓 "
+shell = "󰞷 "
+terminal = "󰆍 "
+uptime = "󰥔 "
+wm = "󱂬 "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "──────────────────────────────"
+
+[[custom]]
+value = "󰍹  SYSTEM"
+
+[[custom]]
+value = "󰧨  DESKTOP"
+
+[[custom]]
+value = "󰍛  HARDWARE"
+
+[[custom]]
+value = "󰖟  NETWORK"
+
+[[custom]]
+value = "󰣇  Shiraz Linux • Fastfetch"

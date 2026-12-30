@@ -1,0 +1,76 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "title", "separator", "os", "kernel", "uptime", "custom0", "packages", "break", "de", "wm",
+  "terminal", "break", "cpu", "gpu", "memory", "break", "custom1", "player", "media", "break",
+  "custom2"
+]
+
+[logo]
+source = "ryucat-visuals-gruvbox"
+width = 30
+height = 20
+
+[logo_padding]
+top = 4
+left = 0
+right = 0
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+
+[colors]
+key = "#fb4934"
+title_user = "#fabd2f"
+title_at = "#a89984"
+title_host = "#b8bb26"
+
+[colors.modules]
+cpu = "#fb4934"
+custom0 = "#b8bb26"
+custom1 = "#8ec07c"
+de = "#8ec07c"
+gpu = "#fe8019"
+kernel = "#fe8019"
+media = "#d3869b"
+memory = "#fabd2f"
+os = "#fb4934"
+packages = "#b8bb26"
+player = "#83a598"
+terminal = "#d3869b"
+uptime = "#fabd2f"
+wm = "#83a598"
+
+[colors.values]
+custom2 = "31"
+
+[keys]
+cpu = ""
+de = "󰧨"
+gpu = "󰢮"
+kernel = ""
+media = "󰝚"
+memory = ""
+os = ""
+packages = "󰏖"
+player = "󰎆"
+terminal = ""
+uptime = "󰅐"
+wm = "󱂬"
+
+[disk]
+mount = "/"
+
+[[custom]]
+key = ""
+command = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+
+[[custom]]
+key = "󰖐"
+command = "curl -s 'https://api.openweathermap.org/data/2.5/weather?id=YOUR_CITY_ID&appid=YOUR_API_KEY&units=metric' | jq -r '\"\\(.main.temp|round)°C, \\(.weather[0].description)\"'"
+
+[[custom]]
+value = "      "

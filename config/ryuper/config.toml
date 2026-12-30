@@ -1,0 +1,8 @@
+# Konfigurasi ryuper
+linenos = false
+relativenumber = false
+cursorline = false
+autoindent = true
+autoclose = true
+tabwidth = 4
+syntax = "auto"

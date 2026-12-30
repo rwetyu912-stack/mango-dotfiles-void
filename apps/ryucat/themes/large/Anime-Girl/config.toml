@@ -1,0 +1,62 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "break", "os", "kernel", "packages", "shell", "break", "wm", "wmtheme", "icons",
+  "cursor", "terminal", "terminalfont", "break", "cpu", "gpu", "memory", "swap", "disk",
+  "monitor", "break", "break"
+]
+
+logo = "ryucat-large-anime-girl"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = ": "
+key_width = 1
+
+[colors]
+key = "32"
+
+[colors.modules]
+cpu = "33"
+cursor = "32"
+disk = "33"
+gpu = "33"
+icons = "32"
+kernel = "31"
+memory = "33"
+monitor = "33"
+os = "31"
+packages = "31"
+shell = "31"
+swap = "33"
+terminal = "32"
+terminalfont = "32"
+wm = "32"
+wmtheme = "32"
+
+[keys]
+cpu = "{icon}"
+cursor = " ├  "
+disk = " ├ 󰋊 "
+gpu = " ├ 󰢮 "
+icons = " ├ 󰀻 "
+kernel = " ├  "
+memory = " ├  "
+monitor = " └  "
+os = "{icon}"
+packages = " ├ 󰏖 "
+shell = " └  "
+swap = " ├ 󰓡 "
+terminal = " ├  "
+terminalfont = " └  "
+wm = "{icon}"
+wmtheme = " ├ 󰉼 "
+
+[disk]
+mount = "/"

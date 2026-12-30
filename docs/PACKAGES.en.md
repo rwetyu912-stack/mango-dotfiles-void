@@ -4,9 +4,17 @@ Everything below is available in Void's official repositories (`main`/`multilib`
 
 ## Recommended setup order
 
+Easiest: use the one-command installer (installs packages, runit services, dotfiles, and builds the Rust apps):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rwetyu912-stack/mango-dotfiles-void/main/install.sh | bash
+```
+
+Or manually:
+
 1. `sudo xbps-install -Syu`, then install the packages below.
 2. Enable runit services: `seatd`, `dbus`, `sddm` and join groups `seat,video,audio`, then reboot.
-3. `git clone ... && ./install.sh` — this also installs `mango.desktop` into `/usr/share/wayland-sessions/` and creates the `~/wallpaper/current.png` symlink.
+3. `git clone ... && ./install.sh` — this also installs `mango.desktop` into `/usr/share/wayland-sessions/`, creates the `~/wallpaper/current.png` symlink, and builds the Rust apps in `apps/` (`cargo build --release --locked`).
 4. Log in via SDDM and pick the **MangoWC** session.
 5. Verify: `pgrep -a 'waybar|mako|swaybg|pipewire|wireplumber'` and `wpctl status`.
 
@@ -25,6 +33,16 @@ sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
     nerd-fonts Thunar qt6ct firefox-esr libnotify brightnessctl \
     NetworkManager polkit xdg-user-dirs
 ```
+
+## Rust app build dependencies (Void)
+
+```bash
+sudo xbps-install -Sy base-devel rust cargo pkg-config gcc \
+    gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols \
+    vulkan-loader mesa
+```
+
+The installer adds these automatically if missing. Arch equivalents: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`.
 
 ## What each package is for
 

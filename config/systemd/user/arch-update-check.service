@@ -1,0 +1,6 @@
+[Unit]
+Description=Cek update paket (notifikasi lewat mako)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/check-updates-notify

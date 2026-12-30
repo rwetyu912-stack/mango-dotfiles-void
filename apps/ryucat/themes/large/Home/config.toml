@@ -1,0 +1,74 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "custom1", "custom2", "uptime", "os", "kernel", "de", "terminal", "shell", "cpu",
+  "disk", "memory", "localip", "custom3", "colors", "custom4"
+]
+
+logo = "Tux"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 1
+colors_symbol = "circle"
+
+[colors]
+key = "31"
+
+[colors.modules]
+cpu = "33"
+custom1 = "31"
+custom2 = "32"
+de = "36"
+disk = "34"
+kernel = "35"
+localip = "36"
+memory = "35"
+os = "34"
+shell = "32"
+terminal = "31"
+uptime = "33"
+
+[colors.values]
+custom1 = "31"
+custom2 = "32"
+
+[keys]
+colors = "│  │"
+cpu = "│ 󰍛 │"
+de = "│ 󰇄 │"
+disk = "│ 󰉉 │"
+kernel = "│  │"
+localip = "│ 󰩟 │"
+memory = "│  │"
+os = "│ {icon} │"
+shell = "│  │"
+terminal = "│  │"
+uptime = "│ 󰅐 │"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "╭───────────╮"
+
+[[custom]]
+key = "│  │"
+value = "{user}"
+
+[[custom]]
+key = "│ 󰇅 │"
+value = "{host}"
+
+[[custom]]
+value = "├───────────┤"
+
+[[custom]]
+value = "╰───────────╯"

@@ -1,0 +1,32 @@
+# Maintainer: ryufetch contributors
+pkgname=ryufetch
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Fast system information fetch tool written in Rust"
+arch=('x86_64' 'aarch64')
+url="https://github.com/rwetyu912-stack/rushfetch"
+license=('MIT')
+depends=('glibc')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    cargo build --release --locked
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+
+    install -Dm755 target/release/ryufetch "$pkgdir/usr/bin/ryufetch"
+    install -Dm644 completions/ryufetch.bash \
+        "$pkgdir/usr/share/bash-completion/completions/ryufetch"
+    install -Dm644 completions/ryufetch.fish \
+        "$pkgdir/usr/share/fish/vendor_completions.d/ryufetch.fish"
+    install -Dm644 completions/_ryufetch \
+        "$pkgdir/usr/share/zsh/site-functions/_ryufetch"
+    install -Dm644 man/ryufetch.1 "$pkgdir/usr/share/man/man1/ryufetch.1"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/ryufetch/README.md"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/ryufetch/LICENSE"
+}

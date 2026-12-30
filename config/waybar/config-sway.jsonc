@@ -1,0 +1,86 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 0,
+
+    "modules-left": [
+        "sway/workspaces",
+        "custom/sep5",
+        "custom/host",
+        "custom/sep6",
+        "sway/window"
+    ],
+
+    "modules-right": [
+        "memory",
+        "custom/sep1",
+        "custom/kernel",
+        "custom/sep2",
+        "clock"
+    ],
+
+    "sway/workspaces": {
+        "format": "{name}",
+        "all-outputs": true,
+        "disable-scroll": true,
+        "on-click": "activate",
+        "on-scroll-up": "swaymsg workspace prev",
+        "on-scroll-down": "swaymsg workspace next",
+        "persistent-workspaces": {
+            "*": 9
+        }
+    },
+
+    "sway/window": {
+        "format": " {title}",
+        "max-length": 40,
+        "tooltip": false
+    },
+
+    "custom/host": {
+        "exec": "printf '%s@%s ~' \"$(whoami)\" \"$(uname -n)\"",
+        "format": "{text}",
+        "interval": "once",
+        "tooltip": false
+    },
+
+    "custom/kernel": {
+        "exec": "uname -r",
+        "format": " {text}",
+        "interval": "once",
+        "tooltip-format": "{text}"
+    },
+
+    "custom/sep1": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep2": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep5": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep6": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "memory": {
+        "format": "󰍛 {used:.2f}/{total:.1f}GiB",
+        "tooltip-format": "RAM {used:.2f}GiB / {total:.1f}GiB ({percentage}%) · swap {swapUsed:.1f}/{swapTotal:.1f}GiB",
+        "interval": 5
+    },
+
+    "clock": {
+        "format": "{:%Y-%m-%d %H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y · %H:%M}",
+        "interval": 60
+    }
+}

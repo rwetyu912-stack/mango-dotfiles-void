@@ -1,0 +1,10 @@
+[Unit]
+Description=Ganti wallpaper tiap hari jam 09:00
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+Persistent=true
+RandomizedDelaySec=2h
+
+[Install]
+WantedBy=timers.target

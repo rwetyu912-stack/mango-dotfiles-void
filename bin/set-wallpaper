@@ -12,7 +12,7 @@ set -euo pipefail
 
 PAL_DIR="$HOME/.config/mango-theme"
 PAL_FILE="$PAL_DIR/palette.conf"
-WALL="$(realpath "$1" 2>/dev/null || printf '%s' "$1")"
+WALL="$1"
 
 [[ -f "$WALL" ]] || { echo "File nggak ada: $WALL" >&2; exit 1; }
 mkdir -p "$PAL_DIR"
@@ -204,7 +204,7 @@ mkdir -p "$(dirname "$SWL")"
 cat > "$SWL" <<EOF
 # Swaylock — flat, warna dari palet wallpaper ($bg)
 color=${bg:1}
-font=JetBrainsMono Nerd Font
+font=JetBrainsMono Nerd Font Medium
 inside-color=${bg:1}ff
 ring-color=${accent:1}ff
 line-color=00000000
@@ -226,6 +226,7 @@ replace_colors "$HOME/.config/fuzzel/fuzzel.ini"
 
 # MangoWC pakai 0xRRGGBBAA — ganti per baris kunci (aman dari cascade).
 MC="$HOME/.config/mango/config.conf"
+if [[ -f "$MC" ]]; then
 python3 - "$MC" "$sep" "$accent" "$urgent" <<'PY'
 import sys, re
 path, sep, accent, urgent = sys.argv[1:5]
@@ -235,20 +236,82 @@ s = re.sub(r'^focus_color\s*=.*$',  f'focus_color  = 0x{accent[1:]}ff', s, flags
 s = re.sub(r'^urgent_color\s*=.*$', f'urgent_color = 0x{urgent[1:]}ff', s, flags=re.M)
 open(path, 'w').write(s)
 PY
+fi
 
-# swaybg (Void: tanpa systemd user service): exec_once di config MangoWC
-# selalu nunjuk ke current.png. Cukup ganti symlink + restart prosesnya —
-# lebih aman kalau nama file wallpaper mengandung spasi.
+# DragonWM (TOML) — border fokus & inactive ikut palet.
+DWM="$HOME/.config/dragonwm/config.toml"
+if [[ -f "$DWM" ]]; then
+python3 - "$DWM" "$sep" "$accent" <<'PY'
+import sys, re
+path, sep, accent = sys.argv[1:4]
+s = open(path).read()
+s = re.sub(r'^(border_color\s*=\s*)"[^"]*"', lambda m: f'{m.group(1)}"{accent}"', s, flags=re.M)
+s = re.sub(r'^(border_inactive\s*=\s*)"[^"]*"', lambda m: f'{m.group(1)}"{sep}"', s, flags=re.M)
+open(path, 'w').write(s)
+PY
+fi
+
+# ryushell — auto-sync baca palette.conf di atas (nggak nimpa config.toml);
+# SIGUSR1 bikin bar langsung reload tanpa nunggu watcher mtime.
+pkill -USR1 -x ryushell 2>/dev/null || true
+
+# swaybg: unit selalu nunjuk ke symlink stabil current.png, biar
+# install.sh (yang menyalin unit dari repo) nggak bikin wallpaper
+# balik ke file lama pas reboot/restart. Symlink inilah yang diganti.
 ln -sfn "$WALL" "$HOME/wallpaper/current.png"
-pkill -x swaybg 2>/dev/null || true
-setsid swaybg -i "$HOME/wallpaper/current.png" -m fill >/dev/null 2>&1 &
+if command -v systemctl >/dev/null 2>&1; then
+    SWAYBG="$HOME/.config/systemd/user/swaybg.service"
+    mkdir -p "$(dirname "$SWAYBG")"
+    cat > "$SWAYBG" <<EOF
+[Unit]
+Description=Wallpaper (swaybg)
+PartOf=mango-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swaybg -i $HOME/wallpaper/current.png -m fill
+Restart=on-failure
+
+[Install]
+WantedBy=mango-session.target
+EOF
+    systemctl --user daemon-reload 2>/dev/null || true
+fi
+if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet swaybg.service 2>/dev/null; then
+    systemctl --user restart swaybg.service
+else
+    pkill -u "$UID" -x swaybg 2>/dev/null || true
+    setsid -f swaybg -i "$HOME/wallpaper/current.png" -m fill >/dev/null 2>&1
+fi
 
 # Folder Papirus tetap diwarnai aksen lemon (biar sinkron, tanpa sudo).
 command -v papirus-folders >/dev/null 2>&1 && \
     "$HOME/.local/bin/papirus-orange" >/dev/null 2>&1 || true
 
 mmsg dispatch reload_config 2>/dev/null || true
-pkill -x waybar 2>/dev/null || true
-setsid waybar >/dev/null 2>&1 &
+DWM_SOCK="${XDG_RUNTIME_DIR:-/run/user/$UID}/dragonwm.sock"
+if [[ -S "$DWM_SOCK" ]]; then
+python3 - "$DWM_SOCK" <<'PY' 2>/dev/null || true
+import socket, sys
+try:
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(1)
+    s.connect(sys.argv[1])
+    s.sendall(b"dispatch reload_config\n")
+    s.recv(128)
+    s.close()
+except Exception:
+    pass
+PY
+fi
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user restart waybar.service 2>/dev/null || true
+elif pgrep -u "$UID" -x waybar >/dev/null 2>&1; then
+    pkill -u "$UID" -x waybar 2>/dev/null || true
+    setsid -f waybar >/dev/null 2>&1
+fi
 
 printf '==> Selesai. Tema tersinkron dengan %s\n' "$WALL"
+if command -v matugen >/dev/null 2>&1; then
+    "$HOME/.local/bin/apply-matugen" "$1" 2>/dev/null || true
+fi

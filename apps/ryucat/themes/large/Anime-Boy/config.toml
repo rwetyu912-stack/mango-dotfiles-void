@@ -1,0 +1,60 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "os", "kernel", "packages", "shell", "terminal", "wm", "cursor", "terminalfont",
+  "uptime", "datetime", "media", "player", "memory", "monitor"
+]
+
+logo = "ryucat-large-anime-boy"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " "
+key_width = 1
+
+[colors]
+key = "34"
+
+[colors.modules]
+cursor = "34"
+datetime = "34"
+kernel = "34"
+media = "34"
+memory = "34"
+monitor = "34"
+os = "34"
+packages = "34"
+player = "34"
+shell = "34"
+terminal = "34"
+terminalfont = "34"
+uptime = "34"
+wm = "34"
+
+[keys]
+cursor = " "
+datetime = " "
+kernel = " "
+media = "󰝚 "
+memory = "󰍛 "
+monitor = " "
+os = " "
+packages = " "
+player = " "
+shell = " "
+terminal = " "
+terminalfont = " "
+uptime = " "
+wm = " "
+
+[disk]
+mount = "/"
+
+[datetime]
+format = "%Y-%-m-%-d"

@@ -1,0 +1,104 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "custom0", "title", "custom1", "custom2", "custom3", "os", "kernel", "packages", "shell",
+  "de", "wm", "lm", "wmtheme", "icons", "terminal", "wallpaper", "host", "cpu", "gpu", "disk",
+  "memory", "swap", "uptime", "display", "sound", "player", "media", "custom4", "break",
+  "custom5"
+]
+
+[logo]
+source = "ryucat-visuals-dragonball"
+width = 40
+height = 20
+
+[logo_padding]
+top = 5
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " -> "
+key_width = 1
+
+[colors]
+key = "green"
+
+[colors.modules]
+cpu = "green"
+de = "blue"
+disk = "green"
+display = "green"
+gpu = "green"
+host = "green"
+icons = "blue"
+kernel = "yellow"
+lm = "blue"
+media = "cyan"
+memory = "green"
+os = "yellow"
+packages = "yellow"
+player = "cyan"
+shell = "yellow"
+sound = "cyan"
+swap = "green"
+terminal = "blue"
+uptime = "green"
+wallpaper = "blue"
+wm = "blue"
+wmtheme = "blue"
+
+[colors.values]
+custom0 = "90"
+custom1 = "90"
+custom2 = "90"
+custom3 = "90"
+custom4 = "90"
+custom5 = "90"
+
+[keys]
+cpu = "│ ├"
+de = ""
+disk = "│ ├"
+display = "│ └󰍹"
+gpu = "│ ├󰍛"
+host = ""
+icons = "│ ├󰀻"
+kernel = "│ ├"
+lm = "│ ├󰧨"
+media = "│ └󰝚"
+memory = "│ ├󰑭"
+os = ""
+packages = "│ ├󰏖"
+player = "│ ├󰥠"
+shell = "│ └"
+sound = ""
+swap = "│ ├󰓡"
+terminal = "│ ├"
+uptime = "│ ├󰅐"
+wallpaper = "│ └󰸉"
+wm = "│ ├"
+wmtheme = "│ ├󰉼"
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "┌────────────────────────────────────────────────────────────┐"
+
+[[custom]]
+value = "└────────────────────────────────────────────────────────────┘"
+
+[[custom]]
+value = "                                          "
+
+[[custom]]
+value = "┌────────────────────────────────────────────────────────────┐"
+
+[[custom]]
+value = "└────────────────────────────────────────────────────────────┘"
+
+[[custom]]
+value = "                                          "

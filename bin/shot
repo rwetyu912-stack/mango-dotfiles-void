@@ -3,6 +3,18 @@
 # mode: (kosong|full|all) = semua output, window = jendela aktif, select = area
 set -u
 
+notify() {
+    local title="$1" body="$2"
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send "$title" "$body" >/dev/null 2>&1
+    else
+        gdbus call --session --dest org.freedesktop.Notifications \
+            --object-path /org/freedesktop/Notifications \
+            --method org.freedesktop.Notifications.Notify \
+            "RushFM" 0 "" "$title" "$body" '[]' '{}' 5000 >/dev/null 2>&1
+    fi
+}
+
 mode="${1:-}"
 dir="$HOME/Pictures/Screenshots"
 mkdir -p "$dir"
@@ -27,15 +39,15 @@ if [[ -f "$out" ]]; then
         # (misal sisa build ISO) -> clipboard gagal diam-diam.
         # Pakai /var/tmp (disk) supaya selalu ada ruang.
         if TMPDIR=/var/tmp wl-copy -t image/png < "$out" 2>/dev/null; then
-            notify-send "Screenshot" "Tersimpan + masuk clipboard: $out" >/dev/null 2>&1
+            notify "Screenshot" "Tersimpan + masuk clipboard: $out" >/dev/null 2>&1
         else
-            notify-send "Screenshot" "Tersimpan, tapi clipboard GAGAL (cek /tmp?)" >/dev/null 2>&1
+            notify "Screenshot" "Tersimpan, tapi clipboard GAGAL (cek /tmp?)" >/dev/null 2>&1
         fi
     else
-        notify-send "Screenshot" "$out" >/dev/null 2>&1
+        notify "Screenshot" "$out" >/dev/null 2>&1
     fi
     printf '%s\n' "$out"
 else
-    notify-send "Screenshot gagal" "grim tidak tersedia?" >/dev/null 2>&1
+    notify "Screenshot gagal" "grim tidak tersedia?" >/dev/null 2>&1
     exit 1
 fi

@@ -1,0 +1,46 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "host", "os", "kernel", "uptime", "packages", "cpu", "memory", "gpu", "disk", "break"
+]
+
+logo = "Linux_small"
+
+[logo_padding]
+top = 0
+left = 0
+right = 4
+bottom = 0
+
+[display]
+separator = " ⌲ "
+key_width = 1
+
+[colors]
+key = "38;2;245;190;150"
+
+[colors.modules]
+cpu = "38;2;190;170;220"
+disk = "38;2;190;170;220"
+gpu = "38;2;190;170;220"
+host = "38;2;245;190;150"
+kernel = "38;2;245;190;150"
+memory = "38;2;190;170;220"
+os = "38;2;245;190;150"
+packages = "38;2;245;190;150"
+uptime = "38;2;245;190;150"
+
+[keys]
+cpu = " 󰻠 "
+disk = "  "
+gpu = " 󰍹 "
+host = "  "
+kernel = "  "
+memory = "  "
+os = "  "
+packages = "  "
+uptime = "  "
+
+[disk]
+mount = "/"

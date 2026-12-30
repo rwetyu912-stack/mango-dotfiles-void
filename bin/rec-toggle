@@ -5,8 +5,20 @@ set -u
 PIDFILE="${XDG_RUNTIME_DIR:-/run/user/1000}/wf-rec-toggle"
 OUTDIR="$HOME/Videos/Recordings"
 
+notify() {
+    local title="$1" body="$2"
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send "$title" "$body" >/dev/null 2>&1
+    else
+        gdbus call --session --dest org.freedesktop.Notifications \
+            --object-path /org/freedesktop/Notifications \
+            --method org.freedesktop.Notifications.Notify \
+            "RushFM" 0 "" "$title" "$body" '[]' '{}' 5000 >/dev/null 2>&1
+    fi
+}
+
 note() {
-    notify-send "$1" "$2" >/dev/null 2>&1
+    notify "$1" "$2"
 }
 mkdir -p "$OUTDIR"
 

@@ -6,7 +6,11 @@ SRC="$HOME/.local/share/qylock-material-you-dark"
 THEME_NAME="material-you-dark"
 
 echo "== 1/4 Install dependency yang kurang (Qt5Compat.GraphicalEffects) =="
-sudo pacman -S --needed qt6-5compat
+if command -v xbps-install >/dev/null 2>&1 && ! command -v pacman >/dev/null 2>&1; then
+    sudo xbps-install -Sy qt6-qt5compat
+else
+    sudo pacman -S --needed qt6-5compat
+fi
 
 echo "== 2/4 Pasang tema =="
 sudo rm -rf "/usr/share/sddm/themes/$THEME_NAME"
@@ -26,5 +30,9 @@ EOF
 echo "== 4/4 Selesai =="
 echo "Preview (tanpa logout):"
 echo "  sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/$THEME_NAME"
-echo "Kalau oke, restart SDDM dari TTY: sudo sv restart sddm"
+if command -v sv >/dev/null 2>&1 && [ -d /var/service/sddm ]; then
+    echo "Kalau oke, restart SDDM dari TTY: sudo sv restart sddm"
+else
+    echo "Kalau oke, restart SDDM dari TTY: sudo systemctl restart sddm"
+fi
 echo "Atau langsung: sudo reboot"

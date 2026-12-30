@@ -1,0 +1,45 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "break", "title", "break", "os", "kernel", "packages", "shell", "terminal", "wm",
+  "uptime", "media", "break", "colors", "break"
+]
+
+logo = "ryucat-large-rose"
+
+[logo_padding]
+top = 2
+left = 0
+right = 6
+bottom = 0
+
+[display]
+separator = " "
+key_width = 1
+
+[colors]
+key = "33"
+
+[colors.modules]
+kernel = "33"
+media = "33"
+os = "33"
+packages = "33"
+shell = "33"
+terminal = "33"
+uptime = "33"
+wm = "33"
+
+[keys]
+kernel = " "
+media = "󰝚 "
+os = " "
+packages = " "
+shell = " "
+terminal = " "
+uptime = " "
+wm = " "
+
+[disk]
+mount = "/"

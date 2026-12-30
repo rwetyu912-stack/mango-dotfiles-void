@@ -1,0 +1,66 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "break", "custom0", "os", "board", "kernel", "uptime", "packages", "custom1", "de",
+  "wm", "icons", "terminal", "shell", "custom2", "display", "cpu", "gpu", "memory", "disk",
+  "battery", "custom3"
+]
+
+[logo]
+source = "ryucat-visuals-cat-scratch"
+width = 20
+height = 22
+
+[logo_padding]
+top = 0
+left = 2
+right = 3
+bottom = 0
+
+[display]
+separator = "  "
+key_width = 1
+
+[colors]
+key = "38;2;180;190;254"
+logo = "38;2;180;190;254"
+
+[colors.values]
+custom0 = "38;2;180;190;254"
+custom1 = "38;2;180;190;254"
+custom2 = "38;2;180;190;254"
+custom3 = "38;2;180;190;254"
+
+[keys]
+battery = "│ "
+board = "│ 󰌢"
+cpu = "│ "
+de = "│ 󰧨"
+disk = "│ 󰋊"
+display = "│ 󰍹"
+gpu = "│ 󰢮"
+icons = "│ 󰀻"
+kernel = "│ "
+memory = "│ "
+os = "│ 󰣇"
+packages = "│ 󰏖"
+shell = "│ "
+terminal = "│ "
+uptime = "│ 󰅐"
+wm = "│ "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "╭───────────────────────── System ───────────────────────╮"
+
+[[custom]]
+value = "├───────────────────────── Desktop ──────────────────────┤"
+
+[[custom]]
+value = "├──────────────────────── Hardware ──────────────────────┤"
+
+[[custom]]
+value = "╰────────────────────────────────────────────────────────╯"

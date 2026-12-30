@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=RyuMart
+Comment=Toko aplikasi Arch Linux (repo resmi + AUR, tanpa Flatpak)
+Exec=ryumart
+Icon=ryumart
+Terminal=false
+Categories=Utility;PackageManager;
+Keywords=package;manager;arch;aur;pacman;paru;store;toko;
+StartupNotify=true
+StartupWMClass=id.topi.RyuMart

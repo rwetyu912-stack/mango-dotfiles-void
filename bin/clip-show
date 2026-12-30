@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
 # Tampilkan isi clipboard saat ini lewat notifikasi mako.
-text=$(wl-paste 2>/dev/null | head -c 300)
+types=$(wl-paste --list-types 2>/dev/null)
+mime=$(grep -m1 -E '^text/|^application/(json|xml)' <<<"$types" || true)
+if [[ -n "$mime" ]]; then
+    text=$(wl-paste --type "$mime" 2>/dev/null | tr -d '\000' | head -c 300)
+else
+    first=$(head -n1 <<<"$types")
+    text="${first:+<$first>}"
+fi
 notify-send "Clipboard" "${text:-<kosong>}" >/dev/null 2>&1

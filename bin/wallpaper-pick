@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# wallpaper-pick — pilih wallpaper dari ~/wallpaper pakai ryulaunch --dmenu,
+# lalu ganti symlink current.png + restart swaybg (support labwc & systemd).
+set -euo pipefail
+
+WALL="$HOME/wallpaper"
+
+apply_wall() {
+    local file="$1"
+    [[ -f "$file" ]] || { echo "File nggak ada: $file" >&2; exit 1; }
+    ln -sfn "$(basename "$file")" "$WALL/current.png"
+    if systemctl --user is-active --quiet swaybg.service 2>/dev/null; then
+        systemctl --user restart swaybg.service
+    else
+        pkill -u "$UID" -x swaybg 2>/dev/null || true
+        setsid -f swaybg -i "$WALL/current.png" -m fill >/dev/null 2>&1
+    fi
+    notify-send -u low -i preferences-desktop-wallpaper 'Wallpaper berganti' "$(basename "$file")" 2>/dev/null || true
+}
+
+mapfile -t files < <(find "$WALL" -maxdepth 1 -type f -size +0 \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) \
+    -printf '%f\n' | sort)
+((${#files[@]})) || exit 0
+
+pick_random() {
+    local current choices=() pick
+    current=$(readlink -f "$WALL/current.png" 2>/dev/null || true)
+    for f in "${files[@]}"; do
+        [[ "$WALL/$f" == "$current" ]] || choices+=("$f")
+    done
+    ((${#choices[@]})) || choices=("${files[@]}")
+    pick="${choices[RANDOM % ${#choices[@]}]}"
+    apply_wall "$WALL/$pick"
+}
+
+if [[ "${1:-}" == "--random" ]]; then
+    pick_random
+    exit 0
+fi
+
+items=()
+for f in "${files[@]}"; do
+    items+=("$(printf '%s\t%s' "$WALL/$f" "$f")")
+done
+items+=("$(printf 'media-playlist-shuffle\tAcak')")
+
+choice=$(printf '%s\n' "${items[@]}" \
+    | ryulaunch --dmenu-grid --cols 4 --rows 2 --prompt 'Wallpaper' --placeholder 'Pilih wallpaper...' 2>/dev/null) || exit 0
+
+if [[ "$choice" == "Acak" ]]; then
+    pick_random
+elif [[ -n "$choice" && -f "$WALL/$choice" ]]; then
+    apply_wall "$WALL/$choice"
+fi

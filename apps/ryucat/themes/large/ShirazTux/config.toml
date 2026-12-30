@@ -1,0 +1,75 @@
+# Theme ryucat hasil port dari FastCat (MIT, m3tozz/FastCat).
+# Generate otomatis oleh tools/convert_fastcat.py; edit manual boleh.
+
+modules = [
+  "break", "custom0", "os", "kernel", "uptime", "packages", "break", "custom1", "de", "wm",
+  "terminal", "shell", "break", "custom2", "cpu", "gpu", "memory", "disk", "custom3",
+  "localip", "break", "colors", "break"
+]
+
+logo = "ryucat-large-shiraztux"
+
+[logo_padding]
+top = 1
+left = 2
+right = 2
+bottom = 0
+
+[display]
+separator = " ✦ "
+key_width = 1
+
+[colors]
+key = "35"
+
+[colors.modules]
+cpu = "35"
+de = "33"
+disk = "35"
+gpu = "35"
+kernel = "35"
+localip = "35"
+memory = "35"
+os = "35"
+packages = "35"
+shell = "33"
+terminal = "33"
+uptime = "35"
+wm = "33"
+
+[colors.values]
+custom0 = "35"
+custom1 = "33"
+custom2 = "35"
+custom3 = "33"
+
+[keys]
+colors = "󰌁 "
+cpu = "󰻠 "
+de = "󰧨 "
+disk = "󰋊 "
+gpu = "󰢮 "
+kernel = " "
+localip = "󰩟 "
+memory = "󰍛 "
+os = "󰌽 "
+packages = "󰏓 "
+shell = "󰞷 "
+terminal = " "
+uptime = "󱑀 "
+wm = "󱂬 "
+
+[disk]
+mount = "/"
+
+[[custom]]
+value = "━━━ System Information ━━━"
+
+[[custom]]
+value = "━━ Desktop Environment ━━"
+
+[[custom]]
+value = "━━━ Hardware Information ━━━"
+
+[[custom]]
+value = "━━ IP  ━━"

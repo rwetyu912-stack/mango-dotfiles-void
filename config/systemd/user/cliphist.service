@@ -1,0 +1,12 @@
+[Unit]
+Description=Clipboard history daemon (cliphist)
+After=wayland.target
+Wants=wayland.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/wl-paste --type text --watch cliphist store
+Restart=on-failure
+
+[Install]
+WantedBy=wayland.target
