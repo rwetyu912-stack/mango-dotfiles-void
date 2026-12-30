@@ -36,7 +36,7 @@ What the installer does:
 5. Installs every Rust app to `~/.local/bin` (prebuilt Void glibc or `cargo build --release --locked` from `apps/`), plus `ryucat` and `ryumart-askpass`.
 6. Installs the `mango.desktop` Wayland session.
 
-Log in to the **MangoWC/MangoWM** SDDM session (or run `mango` from a TTY). Change wallpaper + sync theme:
+Log in to the **MangoWC/MangoWM** SDDM session (or run `mangowc` from a TTY on Void / `mango` on Arch). Change wallpaper + sync theme:
 
 ```bash
 set-wallpaper ~/wallpaper/plain.png

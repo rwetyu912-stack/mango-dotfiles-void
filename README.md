@@ -36,7 +36,7 @@ Yang dilakukan installer:
 5. Pasang semua app Rust ke `~/.local/bin` (prebuilt Void glibc atau `cargo build --release --locked` dari `apps/`), termasuk `ryucat` dan `ryumart-askpass`.
 6. Pasang session `mango.desktop` ke `/usr/share/wayland-sessions/`.
 
-Setelah install, login session **MangoWC/MangoWM** di SDDM (atau jalankan `mango` dari TTY). Ganti wallpaper + sinkron tema:
+Setelah install, login session **MangoWC/MangoWM** di SDDM (atau jalankan `mangowc` dari TTY di Void / `mango` di Arch). Ganti wallpaper + sinkron tema:
 
 ```bash
 set-wallpaper ~/wallpaper/plain.png
