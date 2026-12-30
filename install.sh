@@ -9,7 +9,6 @@
 set -euo pipefail
 
 REPO_URL="https://github.com/rwetyu912-stack/mango-dotfiles-void"
-OLD_HOME="/home/topi"
 NEW_HOME="$HOME"
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 
@@ -28,6 +27,12 @@ if [[ -z "${BASH_SOURCE[0]:-}" || ! -f "${BASH_SOURCE[0]:-}" || ! -d "$(dirname 
 fi
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Deteksi path lama yang dipakai template repo (mis. /home/topi)
+OLD_HOME="$(grep -rhoE '/home/[a-zA-Z0-9._-]+' "$REPO_DIR/config" "$REPO_DIR/bin" 2>/dev/null \
+    | sort -u | head -1 || true)"
+[[ -n "$OLD_HOME" && "$OLD_HOME" != "$NEW_HOME" ]] || OLD_HOME="/home/topi"
+log "Template path: $OLD_HOME -> $NEW_HOME"
 
 DO_PACKAGES=1
 DO_APPS=1
@@ -295,7 +300,11 @@ log "wallpaper aktif: $HOME/wallpaper/current.png -> $(readlink "$HOME/wallpaper
 # --- Penyesuaian distro ---
 if [[ "$DISTRO" == "void" ]]; then
     MC="$HOME/.config/mango/config.conf"
-    if [[ -f "$MC" ]] && ! grep -q '^exec_once=swaybg' "$MC"; then
+    # Kalau blok exec_once sudah ada tapi masih nunjuk path lama, perbarui path-nya
+    if [[ -f "$MC" ]] && grep -q '^exec_once=swaybg' "$MC"; then
+        sed -i "s|^exec_once=swaybg -i .* -m fill|exec_once=swaybg -i $HOME/wallpaper/current.png -m fill|" "$MC"
+        log "Autostart Void (exec_once) path disesuaikan ke $HOME"
+    elif [[ -f "$MC" ]]; then
         cat >> "$MC" <<EOF
 
 # === Autostart Void (pengganti systemd user service) ===
