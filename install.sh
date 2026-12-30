@@ -190,7 +190,7 @@ install_pkgs_void() {
         wf-recorder cliphist micro sudo rofimoji nerd-fonts Thunar qt6ct
         firefox-esr libnotify brightnessctl NetworkManager polkit xdg-user-dirs
         python3 jq playerctl qt6-qt5compat qt6-svg gtk4 librsvg
-        mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-xwayland)
+        mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-server-xwayland)
     local missing=()
     local p
     if (( USE_PREBUILT )); then

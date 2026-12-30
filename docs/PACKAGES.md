@@ -32,12 +32,12 @@ sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
     xdg-desktop-portal-wlr wf-recorder cliphist micro sudo rofimoji \
     nerd-fonts Thunar qt6ct firefox-esr libnotify brightnessctl \
     NetworkManager polkit xdg-user-dirs \
-    mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-xwayland
+    mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-server-xwayland
 ```
 
 > **Wajib:** `mesa` + `mesa-dri` + `libgbm` dibutuhkan wlroots/scenefx buat EGL/GBM.
 > Tanpa ini MangoWC gagal dengan `EGL_EXT_platform_base not supported` / `Failed to create EGL context` / `couldn't create renderer`.
-> `linux-firmware` perlu untuk GPU AMD (Oland/Radeon), `xorg-xwayland` untuk app X11 di Wayland.
+> `linux-firmware` perlu untuk GPU AMD (Oland/Radeon), `xorg-server-xwayland` untuk app X11 di Wayland.
 
 ## Dependency build app Rust (Void)
 

@@ -32,12 +32,12 @@ sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
     xdg-desktop-portal-wlr wf-recorder cliphist micro sudo rofimoji \
     nerd-fonts Thunar qt6ct firefox-esr libnotify brightnessctl \
     NetworkManager polkit xdg-user-dirs \
-    mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-xwayland
+    mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-server-xwayland
 ```
 
 > **Required:** `mesa` + `mesa-dri` + `libgbm` are needed by wlroots/scenefx for EGL/GBM.
 > Without them MangoWC fails with `EGL_EXT_platform_base not supported` / `Failed to create EGL context` / `couldn't create renderer`.
-> `linux-firmware` is needed for AMD GPUs (Oland/Radeon); `xorg-xwayland` runs X11 apps under Wayland.
+> `linux-firmware` is needed for AMD GPUs (Oland/Radeon); `xorg-server-xwayland` runs X11 apps under Wayland.
 
 ## Rust app build dependencies (Void)
 
