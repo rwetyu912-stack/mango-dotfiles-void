@@ -39,10 +39,12 @@ sudo xbps-install mangowc Waybar mako swaybg foot fuzzel fish-shell bash \
 ```bash
 sudo xbps-install -Sy base-devel rust cargo pkg-config gcc \
     gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols \
-    vulkan-loader mesa
+    librsvg-devel cairo-devel pango-devel vulkan-loader mesa
 ```
 
-Installernya otomatis menambahkan paket ini kalau belum ada. Di Arch padanannya: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`.
+Installernya otomatis menambahkan paket ini kalau belum ada. Di Arch padanannya: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols librsvg cairo pango libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`.
+
+Di Void glibc x86_64, installer default memakai binary prebuilt (`prebuilt/ryu-apps-void-glibc-x86_64.tar.gz`) sehingga Rust/cargo + deps `-devel` di atas nggak perlu diunduh; runtime yang diperlukan (`gtk4`, `librsvg`) tetap dipasang. Di Void musl atau kalau `--from-source`, dependency build di atas dipasang dan app dikompilasi dari `apps/`.
 
 ## Peran tiap paket
 

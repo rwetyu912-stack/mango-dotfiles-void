@@ -23,16 +23,17 @@ Options:
 
 ```bash
 ./install.sh --no-packages   # skip system package install
-./install.sh --no-apps       # skip Rust app builds
+./install.sh --no-apps       # skip Rust app install/build
+./install.sh --from-source   # force building Rust apps from source
 ```
 
 What the installer does:
 
-1. Detects Arch/Void, installs system packages + build dependencies (Rust/cargo, GTK4, Wayland, xkbcommon).
+1. Detects Arch/Void, installs system packages + build dependencies (Rust/cargo, GTK4, Wayland, xkbcommon). On Void glibc x86_64 it uses the prebuilt `prebuilt/ryu-apps-void-glibc-x86_64.tar.gz` (no Rust/cargo download); on musl or incompatible libc it falls back to a source build.
 2. Backs up and copies configs to `~/.config`, scripts to `~/.local/bin`, wallpapers to `~/wallpaper`.
 3. Void: appends an `exec_once` block to `config/mango/config.conf`, enables runit `seatd/dbus/sddm`, adds user to `seat,video,audio`.
 4. Arch: installs `systemd --user` units and enables `waybar`, `mako`, `swaybg`, `cliphist`, update/wallpaper timers.
-5. Builds every Rust app in `apps/` (`cargo build --release --locked`) and installs binaries to `~/.local/bin`, plus `ryucat`.
+5. Installs every Rust app to `~/.local/bin` (prebuilt Void glibc or `cargo build --release --locked` from `apps/`), plus `ryucat` and `ryumart-askpass`.
 6. Installs the `mango.desktop` Wayland session.
 
 Log in to the **MangoWC/MangoWM** SDDM session (or run `mango` from a TTY). Change wallpaper + sync theme:
@@ -59,8 +60,8 @@ set-wallpaper ~/wallpaper/plain.png
 
 Build deps installed by the script:
 
-- **Arch**: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`
-- **Void**: `base-devel rust cargo pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols vulkan-loader mesa`
+- **Arch**: `base-devel rust pkgconf gtk4 libxkbcommon wayland wayland-protocols librsvg cairo pango libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa`
+- **Void**: `base-devel rust cargo pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols librsvg-devel cairo-devel pango-devel vulkan-loader mesa`
 
 ## Arch vs Void differences
 
@@ -88,6 +89,7 @@ bin/                # daily scripts: shot, set-wallpaper, wallpaper-pick, powerm
                     # mango-menu, auto-update, check-updates-notify, waybar-*, etc.
 wallpaper/          # active wallpaper collection (default plain.png)
 apps/               # sources of all ryu* projects (no target/ or .git)
+prebuilt/           # prebuilt Void Linux x86_64 glibc binaries (see prebuilt/README.md)
 docs/               # PACKAGES.md, SYSTEM.md, THEME.md, WAYBAR.md
 ```
 

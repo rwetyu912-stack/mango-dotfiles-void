@@ -31,10 +31,12 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 DO_PACKAGES=1
 DO_APPS=1
+FORCE_SOURCE=0
 for arg in "$@"; do
     case "$arg" in
         --no-packages) DO_PACKAGES=0 ;;
         --no-apps) DO_APPS=0 ;;
+        --from-source) FORCE_SOURCE=1 ;;
         -h|--help)
             sed -n '2,8p' "${BASH_SOURCE[0]}"
             exit 0 ;;
@@ -102,6 +104,39 @@ install_bin() {
 }
 
 # --- Paket sistem ---
+PREBUILT_TAR="$REPO_DIR/prebuilt/ryu-apps-void-glibc-x86_64.tar.gz"
+USE_PREBUILT=0
+if [[ "$DISTRO" == "void" && "$(uname -m)" == "x86_64" ]] \
+    && [[ -e /lib64/ld-linux-x86-64.so.2 || -e /usr/lib/ld-linux-x86-64.so.2 || -e /lib/ld-linux-x86-64.so.2 ]] \
+    && [[ -f "$PREBUILT_TAR" ]] && (( DO_APPS && ! FORCE_SOURCE )); then
+    USE_PREBUILT=1
+fi
+
+install_void_build_deps() {
+    command -v xbps-install >/dev/null 2>&1 || return 0
+    local build=(base-devel pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel
+        wayland-protocols librsvg-devel cairo-devel pango-devel vulkan-loader mesa rust cargo)
+    local missing=() p
+    for p in "${build[@]}"; do
+        xbps-query "$p" >/dev/null 2>&1 || missing+=("$p")
+    done
+    if ! command -v rustc >/dev/null 2>&1 || ! command -v cargo >/dev/null 2>&1; then
+        for p in rust cargo; do
+            [[ " ${missing[*]} " == *" $p "* ]] || missing+=("$p")
+        done
+    fi
+    ((${#missing[@]})) || return 0
+    log "Install dependency build Void: ${missing[*]}"
+    as_root xbps-install -Sy "${missing[@]}" || \
+        warn "Batch paket build Void gagal; coba pasang satu-satu..."
+    for p in "${missing[@]}"; do
+        if ! xbps-query "$p" >/dev/null 2>&1; then
+            as_root xbps-install -Sy "$p" >/dev/null 2>&1 || \
+                warn "Paket Void tidak tersedia/gagal: $p"
+        fi
+    done
+}
+
 install_pkgs_arch() {
     command -v pacman >/dev/null 2>&1 || { warn "pacman tidak ada"; return 0; }
     local pkgs=(base-devel git curl tar
@@ -112,7 +147,7 @@ install_pkgs_arch() {
         brightnessctl networkmanager polkit xdg-user-dirs jq python playerctl
         qt6-5compat qt6-svg matugen)
     local build=(pkgconf gtk4 libxkbcommon wayland wayland-protocols
-        libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa)
+        librsvg cairo pango libx11 libxcursor libxi libxrandr libxinerama vulkan-icd-loader mesa)
     local missing=()
     local p
     for p in "${pkgs[@]}" "${build[@]}"; do
@@ -143,23 +178,27 @@ install_pkgs_arch() {
 
 install_pkgs_void() {
     command -v xbps-install >/dev/null 2>&1 || { warn "xbps-install tidak ada"; return 0; }
-    local pkgs=(git curl tar base-devel
+    local pkgs=(git curl tar
         mangowc Waybar mako swaybg foot fuzzel fish-shell bash seatd dbus elogind sddm
         grim slurp wl-clipboard ImageMagick fastfetch wireplumber pipewire
         swaylock papirus-icon-theme papirus-folders xdg-desktop-portal-wlr
         wf-recorder cliphist micro sudo rofimoji nerd-fonts Thunar qt6ct
         firefox-esr libnotify brightnessctl NetworkManager polkit xdg-user-dirs
-        python3 jq playerctl qt6-qt5compat qt6-svg)
-    local build=(pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel wayland-protocols
-        vulkan-loader mesa)
+        python3 jq playerctl qt6-qt5compat qt6-svg gtk4 librsvg)
     local missing=()
     local p
-    for p in "${pkgs[@]}" "${build[@]}"; do
+    if (( USE_PREBUILT )); then
+        log "Mode prebuilt Void aktif: rust/cargo & deps build tidak dipasang"
+    else
+        pkgs+=(base-devel pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel
+            wayland-protocols librsvg-devel cairo-devel pango-devel vulkan-loader mesa)
+        if ! command -v rustc >/dev/null 2>&1 || ! command -v cargo >/dev/null 2>&1; then
+            pkgs+=(rust cargo)
+        fi
+    fi
+    for p in "${pkgs[@]}"; do
         xbps-query "$p" >/dev/null 2>&1 || missing+=("$p")
     done
-    if ! command -v rustc >/dev/null 2>&1 || ! command -v cargo >/dev/null 2>&1; then
-        missing+=(rust cargo)
-    fi
     if ((${#missing[@]})); then
         log "Install paket Void: ${missing[*]}"
         as_root xbps-install -Sy "${missing[@]}" || \
@@ -292,13 +331,57 @@ if [[ -f "$SESSION_SRC" ]]; then
 fi
 
 # --- Build & install proyek Rust (apps/) ---
+install_ryucat() {
+    if [[ -f "$REPO_DIR/apps/ryucat/install.sh" ]]; then
+        log "Install ryucat (theme pack ryufetch)"
+        (cd "$REPO_DIR/apps/ryucat" && bash install.sh >/dev/null) || warn "ryucat gagal dipasang"
+    fi
+}
+
+install_prebuilt_void() {
+    local tar="$PREBUILT_TAR" tmp bin
+    [[ -f "$tar" ]] || return 1
+    log "Pasang binary prebuilt Void glibc x86_64..."
+    tmp="$(mktemp -d)"
+    if ! tar -xzf "$tar" -C "$tmp"; then
+        rm -rf "$tmp"
+        warn "Gagal extract prebuilt Void"
+        return 1
+    fi
+    if ! "$tmp/ryufetch" --version >/dev/null 2>&1 \
+        || ! "$tmp/ryulaunch" --help >/dev/null 2>&1; then
+        rm -rf "$tmp"
+        warn "Prebuilt Void tidak cocok dengan sistem ini (cek glibc/lib)"
+        return 1
+    fi
+    mkdir -p "$HOME/.local/bin"
+    for bin in ryufetch ryuper ryusupa ryumart ryumart-askpass ryulaunch ryumoji \
+               ryuway ryushell ryuvid ryufimanager; do
+        [[ -f "$tmp/$bin" ]] || continue
+        backup "$HOME/.local/bin/$bin"
+        install -Dm755 "$tmp/$bin" "$HOME/.local/bin/$bin"
+    done
+    rm -rf "$tmp"
+    log "Binary prebuilt Void -> ~/.local/bin"
+}
+
 build_apps() {
+    if (( USE_PREBUILT )); then
+        if install_prebuilt_void; then
+            install_ryucat
+            return 0
+        fi
+        warn "Fallback ke build dari source..."
+        if (( DO_PACKAGES )); then
+            install_void_build_deps
+        fi
+    fi
     if ! command -v cargo >/dev/null 2>&1; then
         warn "cargo tidak ada; lewati build app Rust (install rust/cargo dulu)"
         return 0
     fi
     mkdir -p "$HOME/.local/bin"
-    local app dir name
+    local app dir bin
     for app in ryufetch ryuper ryulaunch ryumoji ryuway ryushell ryuvid ryufimanager ryumart ryusupa; do
         dir="$REPO_DIR/apps/$app"
         [[ -f "$dir/Cargo.toml" ]] || continue
@@ -315,10 +398,7 @@ build_apps() {
             warn "Gagal build $app; app lain tetap dilanjutkan"
         fi
     done
-    if [[ -f "$REPO_DIR/apps/ryucat/install.sh" ]]; then
-        log "Install ryucat (theme pack ryufetch)"
-        (cd "$REPO_DIR/apps/ryucat" && bash install.sh >/dev/null) || warn "ryucat gagal dipasang"
-    fi
+    install_ryucat
 }
 
 if (( DO_APPS )); then
@@ -334,8 +414,9 @@ if [[ "$DISTRO" == "void" ]]; then
         fi
     done
     if command -v usermod >/dev/null 2>&1; then
-        as_root usermod -aG seat,video,audio "$USER" 2>/dev/null || \
-            warn "Tambahkan user ke group seat,video,audio: usermod -aG seat,video,audio $USER"
+        login_user="${USER:-$(id -un)}"
+        as_root usermod -aG seat,video,audio "$login_user" 2>/dev/null || \
+            warn "Tambahkan user ke group seat,video,audio: usermod -aG seat,video,audio $login_user"
     fi
     warn "Void (runit): waybar/mako/swaybg jalan via exec_once di MangoWC. Reboot untuk sesi baru."
 else
