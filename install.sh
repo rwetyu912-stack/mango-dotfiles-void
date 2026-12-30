@@ -189,14 +189,15 @@ install_pkgs_void() {
         swaylock papirus-icon-theme papirus-folders xdg-desktop-portal-wlr
         wf-recorder cliphist micro sudo rofimoji nerd-fonts Thunar qt6ct
         firefox-esr libnotify brightnessctl NetworkManager polkit xdg-user-dirs
-        python3 jq playerctl qt6-qt5compat qt6-svg gtk4 librsvg)
+        python3 jq playerctl qt6-qt5compat qt6-svg gtk4 librsvg
+        mesa mesa-dri libgbm libglvnd vulkan-loader linux-firmware xorg-xwayland)
     local missing=()
     local p
     if (( USE_PREBUILT )); then
-        log "Mode prebuilt Void aktif: rust/cargo & deps build tidak dipasang"
+        log "Mode prebuilt Void aktif: rust/cargo & deps build tidak dipasang (Mesa/EGL tetap dipasang)"
     else
         pkgs+=(base-devel pkg-config gcc gtk4-devel libxkbcommon-devel wayland-devel
-            wayland-protocols librsvg-devel cairo-devel pango-devel vulkan-loader mesa)
+            wayland-protocols librsvg-devel cairo-devel pango-devel)
         if ! command -v rustc >/dev/null 2>&1 || ! command -v cargo >/dev/null 2>&1; then
             pkgs+=(rust cargo)
         fi

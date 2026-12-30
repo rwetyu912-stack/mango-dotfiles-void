@@ -57,7 +57,26 @@ Dengan `elogind` terinstall dan sesi lokal aktif, `loginctl` langsung bekerja un
 ## Login
 
 1. **Via SDDM**: pilih session MangoWC di greeter.
-2. **Via TTY**: login di console, jalankan `mango`. `seatd` mengurus akses seat-nya; tidak perlu `seatd-launch` selama daemon seatd aktif dan user ada di group `seat`.
+2. **Via TTY**: login di console, jalankan `mangowc`. `seatd` mengurus akses seat-nya; tidak perlu `seatd-launch` selama daemon seatd aktif dan user ada di group `seat`.
+
+### Error EGL / `couldn't create renderer`
+
+Kalau muncul:
+```
+EGL_EXT_platform_base not supported
+Failed to create EGL context
+Could not initialize EGL
+couldn't create renderer
+```
+berarti Mesa EGL/DRI belum lengkap. Pasang:
+```bash
+sudo xbps-install -Sy mesa mesa-dri libgbm libglvnd linux-firmware
+```
+Cek juga `/dev/dri` ada dan user masuk group `video`, lalu cek driver GPU:
+```bash
+ls -l /dev/dri
+eglinfo 2>/dev/null | head -20   # dari paket eglinfo (opsional)
+```
 
 ## Audio
 

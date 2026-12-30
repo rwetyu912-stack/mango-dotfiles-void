@@ -55,7 +55,26 @@ With `elogind` installed and an active local session, `loginctl` works for regul
 ## Login
 
 1. **Via SDDM**: pick the MangoWC session in the greeter.
-2. **Via TTY**: log in on the console, run `mango`. `seatd` brokers seat access; no `seatd-launch` needed as long as the seatd daemon runs and the user is in the `seat` group.
+2. **Via TTY**: log in on the console, run `mangowc`. `seatd` brokers seat access; no `seatd-launch` needed as long as the seatd daemon runs and the user is in the `seat` group.
+
+### EGL / `couldn't create renderer` error
+
+If you see:
+```
+EGL_EXT_platform_base not supported
+Failed to create EGL context
+Could not initialize EGL
+couldn't create renderer
+```
+your Mesa EGL/DRI stack is incomplete. Install:
+```bash
+sudo xbps-install -Sy mesa mesa-dri libgbm libglvnd linux-firmware
+```
+Also check `/dev/dri` exists and your user is in the `video` group:
+```bash
+ls -l /dev/dri
+eglinfo 2>/dev/null | head -20   # optional, from package eglinfo
+```
 
 ## Audio
 
